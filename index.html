@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=yes">
+<title>Frenchy Land Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#f97316;--ord:#ea580c;--nv:#0f172a;--nv2:#1e293b;--sl:#334155;--gr:#22c55e;--rd:#ef4444;--gd:#f59e0b;--lt:#f1f5f9;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,var(--nv),var(--nv2));min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--nv2)}::-webkit-scrollbar-thumb{background:var(--or);border-radius:10px}
+
+.logo-c{position:fixed;top:15px;z-index:200}.logo-l{left:15px}.logo-r{right:15px}
+.logo-circle{width:62px;height:62px;border-radius:50%;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.4);border:3px solid var(--or);background:#fff;transition:transform .3s}
+.logo-circle:hover{transform:scale(1.07)}.logo-circle img{width:100%;height:100%;object-fit:cover}
+
+.top-btns{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:150;display:flex;gap:10px;}
+.top-btn{background:var(--or);color:#fff;border:none;padding:9px 20px;border-radius:50px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);transition:all .2s;display:none;}
+.top-btn:hover{background:var(--ord);transform:translateY(-2px)}
+.btn-red{background:var(--rd);}.btn-red:hover{background:#dc2626;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.93);backdrop-filter:blur(12px);z-index:1000;display:flex;justify-content:center;align-items:center;overflow-y:auto;padding:20px}
+.start-modal{background:#fff;padding:36px 30px;border-radius:28px;text-align:center;max-width:540px;width:100%;animation:bounceIn .5s ease;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@keyframes bounceIn{0%{transform:scale(.7);opacity:0}80%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.start-modal h2{color:var(--or);font-family:'Baloo 2',cursive;font-size:2rem;margin-bottom:6px}
+.start-modal>p{color:#64748b;font-size:.9rem;margin-bottom:8px}
+.start-modal input{width:100%;padding:12px 16px;font-size:1rem;border:2px solid #e2e8f0;border-radius:50px;margin:10px 0;font-family:'Nunito',sans-serif;text-align:center;outline:none;transition:border-color .2s}
+.start-modal input:focus{border-color:var(--or)}
+.gender-row{display:flex;justify-content:center;gap:12px;margin:8px 0}
+.gender-btn{flex:1;max-width:120px;padding:10px;border:3px solid #e2e8f0;border-radius:16px;background:#f8fafc;cursor:pointer;font-size:.95rem;font-weight:700;font-family:'Nunito',sans-serif;transition:all .2s;color:var(--nv)}
+.gender-btn:hover{border-color:var(--or);background:#fff8f3}
+.gender-btn.selected{border-color:var(--or);background:#fff3e8;box-shadow:0 4px 15px rgba(249,115,22,.25)}
+.emoji-picker{margin:12px 0}.emoji-picker p{font-weight:700;color:var(--nv);margin-bottom:8px;font-size:.9rem}
+.emoji-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.emoji-choice{width:74px;height:74px;border-radius:14px;border:3px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:2.2rem;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:all .2s}
+.emoji-choice span.elabel{font-size:.5rem;color:#64748b;font-family:'Nunito',sans-serif;margin-top:2px}
+.emoji-choice:hover{border-color:var(--or);transform:scale(1.08);background:#fff8f3}
+.emoji-choice.selected{border-color:var(--or);background:#fff3e8;transform:scale(1.1);box-shadow:0 4px 15px rgba(249,115,22,.3)}
+.start-btn{background:var(--or);color:#fff;border:none;padding:13px 34px;border-radius:50px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif;margin-top:10px}
+.start-btn:hover{background:var(--ord);transform:translateY(-3px);box-shadow:0 8px 20px rgba(249,115,22,.4)}
+.pwd-hint{color:#94a3b8;font-size:.78rem;margin-top:-4px;margin-bottom:4px;}
+
+/* USERS SELECT MODAL */
+.users-modal{background:#fff;padding:36px 30px;border-radius:28px;text-align:center;max-width:500px;width:100%;animation:bounceIn .5s ease;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.users-modal h2{color:var(--or);font-family:'Baloo 2',cursive;font-size:1.8rem;margin-bottom:16px}
+.user-btn-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.user-pick-btn{background:var(--lt);border:2px solid #e2e8f0;padding:13px 20px;border-radius:16px;cursor:pointer;font-size:1rem;font-weight:700;font-family:'Nunito',sans-serif;color:var(--nv);display:flex;align-items:center;justify-content:space-between;transition:all .2s;}
+.user-pick-btn:hover{border-color:var(--or);background:#fff8f3}
+.user-pick-btn .upb-del{background:var(--rd);color:#fff;border:none;border-radius:50px;padding:4px 12px;font-size:.75rem;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;}
+.user-pick-btn .upb-del:hover{background:#dc2626;}
+.new-user-btn{background:var(--or);color:#fff;border:none;padding:12px 28px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.new-user-btn:hover{background:var(--ord);}
+.max-users-warning{background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:14px;margin-bottom:14px;color:var(--rd);font-weight:700;font-size:.9rem;}
+
+/* PASSWORD PROMPT */
+.pwd-prompt-box{background:#fff;padding:32px 30px;border-radius:28px;text-align:center;max-width:400px;width:100%;animation:bounceIn .4s ease;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pwd-prompt-box h2{color:var(--or);font-family:'Baloo 2',cursive;font-size:1.6rem;margin-bottom:12px}
+.pwd-prompt-box p{color:#475569;margin-bottom:14px;font-size:.95rem;}
+.pwd-prompt-box input{width:100%;padding:11px 16px;font-size:1rem;border:2px solid #e2e8f0;border-radius:50px;margin-bottom:12px;font-family:'Nunito',sans-serif;text-align:center;outline:none;transition:border-color .2s}
+.pwd-prompt-box input:focus{border-color:var(--or)}
+
+/* CONTAINER / HEADER */
+.container{max-width:1300px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:38px 20px 16px}
+.header h1{font-family:'Baloo 2',cursive;font-size:2.8rem;background:linear-gradient(135deg,#f97316,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.header p{color:#94a3b8;font-size:.82rem;margin-top:4px;line-height:1.5}
+.player-badge{background:rgba(249,115,22,.15);display:inline-flex;align-items:center;gap:8px;padding:7px 20px;border-radius:50px;margin-top:10px;color:var(--or);font-weight:700;border:1px solid rgba(249,115,22,.3);font-size:.9rem}
+
+/* HOME PAGE WIDGETS */
+.home-widgets{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 24px}
+.fp-badge{background:linear-gradient(135deg,#f97316,#ffb347);color:#fff;padding:8px 18px;border-radius:50px;font-weight:800;font-size:.95rem;font-family:'Baloo 2',cursive;box-shadow:0 4px 14px rgba(249,115,22,.35)}
+.fp-dropdown{position:relative;display:inline-block}
+.fp-menu-btn{background:var(--sl);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.fp-menu-btn:hover{background:#475569}
+.fp-dropdown-content{display:none;position:absolute;top:110%;left:50%;transform:translateX(-50%);background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:300;min-width:220px;padding:10px 0;overflow:hidden}
+.fp-dropdown-content.open{display:block;animation:fadeIn .2s ease}
+.fp-menu-item{padding:11px 18px;font-size:.9rem;cursor:pointer;font-weight:600;color:var(--nv);display:flex;align-items:center;gap:8px;transition:background .15s}
+.fp-menu-item:hover{background:var(--lt)}
+.fp-menu-item.locked{color:#94a3b8;cursor:not-allowed}
+.fp-menu-item.locked:hover{background:#fff}
+.hw-btn{background:#fff;color:var(--nv);border:2px solid #e2e8f0;padding:8px 18px;border-radius:50px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.hw-btn:hover{border-color:var(--or);color:var(--or)}
+.hw-btn.locked{opacity:.5;cursor:not-allowed}
+.hw-btn-guide{background:var(--gd);color:#fff;border:none;}
+.hw-btn-guide:hover{background:#d97706;color:#fff;}
+.hw-btn-reset{background:var(--rd);color:#fff;border:none;}
+.hw-btn-reset:hover{background:#dc2626;color:#fff;}
+.hw-btn-switch{background:#6366f1;color:#fff;border:none;}
+.hw-btn-switch:hover{background:#4f46e5;color:#fff;}
+
+/* SWITCH USER PANEL */
+.switch-user-panel{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:800;display:flex;justify-content:center;align-items:center;}
+.switch-user-box{background:#fff;padding:32px 28px;border-radius:24px;max-width:440px;width:92%;animation:bounceIn .4s ease;box-shadow:0 24px 60px rgba(0,0,0,.4);}
+.switch-user-box h2{color:var(--or);font-family:'Baloo 2',cursive;font-size:1.6rem;margin-bottom:16px;text-align:center;}
+
+/* GAME SELECTOR */
+.game-selector{display:flex;justify-content:center;gap:18px;margin-bottom:36px;flex-wrap:wrap}
+.game-card{background:#fff;padding:26px 28px;border-radius:22px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:0 10px 30px rgba(0,0,0,.2);flex:1;min-width:190px;position:relative;overflow:hidden}
+.game-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--or),#ffb347)}
+.game-card:hover:not(.gc-locked){transform:translateY(-10px);box-shadow:0 22px 45px rgba(249,115,22,.28)}
+.game-card.gc-locked{opacity:.55;cursor:not-allowed}
+.game-card h3{color:var(--nv);font-family:'Baloo 2',cursive;font-size:1.35rem;margin-bottom:4px}
+.game-card p{color:#64748b;font-size:.88rem}
+.game-tag{display:inline-block;background:var(--or);color:#fff;font-size:.7rem;padding:3px 10px;border-radius:20px;margin-top:6px;font-weight:700}
+.gc-lock-badge{display:inline-block;background:#94a3b8;color:#fff;font-size:.7rem;padding:3px 10px;border-radius:20px;margin-top:6px;font-weight:700}
+
+/* GAME CONTAINER */
+.game-container{background:#fff;border-radius:28px;padding:28px;min-height:560px;animation:fadeIn .4s ease;display:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* GAME HEADER & STATS */
+.game-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--lt)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--lt);padding:6px 14px;border-radius:18px;font-weight:700;font-size:.85rem}
+.stat span{color:var(--or);font-size:1rem}
+.stat.timer{background:#fef2f2;color:var(--rd);border:1px solid #fecaca;}
+
+/* JOURNEY BAR */
+.journey-wrap{margin:10px 0 14px}
+.journey-labels{display:flex;justify-content:space-between;font-size:.8rem;color:#64748b;margin-bottom:4px;font-weight:700}
+.journey-outer{width:100%;height:36px;background:#e9edf5;border-radius:18px;position:relative;box-shadow:inset 0 2px 5px rgba(0,0,0,.1);overflow:visible}
+.journey-fill{height:100%;background:linear-gradient(90deg,#f97316,#ffb347);border-radius:18px;transition:width .65s cubic-bezier(.34,1.56,.64,1);min-width:0;position:relative;overflow:visible}
+.journey-worker{position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:1.55rem;line-height:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));pointer-events:none}
+.journey-icon-start{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:1.2rem;z-index:2;pointer-events:none}
+.journey-icon-end{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.2rem;z-index:2;pointer-events:none}
+.journey-sub{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+.journey-pts{font-size:.78rem;color:#64748b;font-weight:700}
+.journey-guide{font-size:.78rem;color:#94a3b8;font-style:italic}
+
+/* LEVEL MAP */
+.level-map{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.level-dot{width:40px;height:40px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;transition:all .2s;font-size:.88rem}
+.level-dot.active{background:var(--or);color:#fff;transform:scale(1.1);box-shadow:0 4px 12px rgba(249,115,22,.4)}
+.level-dot.completed{background:var(--gr);color:#fff}
+.level-dot.locked{opacity:.38;cursor:not-allowed}
+
+/* QUESTION */
+.question-area{text-align:center;padding:6px 0}
+.q-counter{color:#94a3b8;font-size:.83rem;margin-bottom:5px}
+.french-text{font-size:1.75rem;font-weight:800;color:var(--nv);margin-bottom:8px;font-family:'Baloo 2',cursive}
+.listen-btn{background:var(--or);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-size:.92rem;cursor:pointer;margin:7px 0;transition:all .2s;font-family:'Nunito',sans-serif;font-weight:700}
+.listen-btn:hover:not(.done){transform:scale(1.05)}.listen-btn.done{background:var(--gr);cursor:default}
+.options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:14px 0}
+.option{background:var(--lt);padding:14px 11px;border-radius:14px;cursor:pointer;transition:all .2s;font-weight:600;font-size:.93rem;border:2px solid transparent}
+.option:hover:not(.disabled):not(.correct):not(.wrong){transform:scale(1.03);background:#e2e8f0;border-color:var(--or)}
+.option.correct{background:var(--gr);color:#fff;border-color:var(--gr)}
+.option.wrong{background:var(--rd);color:#fff;border-color:var(--rd)}
+.option.disabled{pointer-events:none;opacity:.7}
+.opt-sub{font-size:.73rem;font-weight:400;opacity:.85;margin-top:2px}
+
+/* EXPLANATION */
+.explanation{background:#fef9e6;padding:13px 16px;border-radius:13px;margin-top:12px;border-right:4px solid var(--or);text-align:right;animation:fadeIn .3s ease}
+.explanation .fr-s{font-weight:700;color:var(--nv);font-size:.97rem;margin-bottom:4px}
+.explanation .ar-s{color:#64748b;font-size:.9rem}
+.listen-exp-btn{background:var(--or);color:#fff;border:none;padding:6px 14px;border-radius:28px;font-size:.82rem;cursor:pointer;margin-top:7px;font-family:'Nunito',sans-serif;font-weight:700}
+.next-btn{background:var(--or);color:#fff;border:none;padding:11px 28px;border-radius:50px;font-size:.97rem;cursor:pointer;margin-top:14px;transition:all .2s;font-family:'Nunito',sans-serif;font-weight:700}
+.next-btn:hover{background:var(--ord);transform:translateY(-2px)}
+
+/* POPUPS / OVERLAYS */
+.overlay-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2999}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#fff;padding:32px 38px;border-radius:26px;text-align:center;z-index:3000;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-width:480px;width:92%}
+.popup.show{transform:translate(-50%,-50%) scale(1)}
+.popup h2{font-family:'Baloo 2',cursive;color:var(--or);font-size:1.7rem;margin-bottom:8px}
+.popup p{color:#475569;margin-bottom:16px;font-size:.97rem;line-height:1.5}
+.popup-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pbtn{border:none;padding:10px 22px;border-radius:50px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.93rem;transition:all .2s}
+.pbtn-or{background:var(--or);color:#fff}.pbtn-or:hover{background:var(--ord)}
+.pbtn-sl{background:var(--sl);color:#fff}.pbtn-sl:hover{background:#475569}
+.pbtn-gr{background:var(--gr);color:#fff}.pbtn-gr:hover{background:#16a34a}
+.pbtn-rd{background:var(--rd);color:#fff}.pbtn-rd:hover{background:#dc2626}
+
+/* TOAST */
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--rd);color:#fff;padding:20px 38px;border-radius:20px;font-size:1.1rem;font-weight:800;z-index:4000;transition:transform .3s cubic-bezier(.34,1.56,.64,1);text-align:center;font-family:'Baloo 2',cursive;white-space:pre-line;line-height:1.5}
+.toast.show{transform:translate(-50%,-50%) scale(1)}
+.toast.toast-gr{background:var(--gr);}
+
+/* CERTIFICATE */
+.certificate{text-align:center;padding:36px 26px;background:linear-gradient(135deg,#fff8e7,#fff);border:7px double var(--or);border-radius:28px;margin:8px;animation:pulse .5s ease}
+@keyframes pulse{0%{transform:scale(.95)}100%{transform:scale(1)}}
+.certificate h2{color:var(--or);font-family:'Baloo 2',cursive;font-size:1.9rem;margin-bottom:12px}
+.c-player{font-size:1.4rem;font-weight:800;color:var(--nv);margin:10px 0}
+.c-level{font-size:1.05rem;margin:7px 0;color:#475569}
+.c-score{font-size:1.6rem;font-weight:800;color:var(--or);margin:12px 0}
+.cert-msg{font-size:1.05rem;color:var(--gr);font-weight:700;margin:8px 0}
+.restart-btn{background:#475569;color:#fff;border:none;padding:9px 18px;border-radius:50px;font-size:.88rem;cursor:pointer;margin-left:8px;font-family:'Nunito',sans-serif;font-weight:700}
+
+/* PANELS */
+.panel-box{background:#fff;border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 8px 25px rgba(0,0,0,.15);display:none}
+.panel-box h3{font-family:'Baloo 2',cursive;color:var(--or);font-size:1.4rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.panel-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:#94a3b8;transition:color .2s}
+.panel-close:hover{color:var(--rd)}
+
+/* HISTORY ITEMS */
+.history-item{background:var(--lt);border-radius:12px;padding:11px 14px;margin-bottom:9px;text-align:left;font-size:.88rem;line-height:1.6;color:var(--nv);border-left:4px solid var(--or)}
+.history-empty{color:#94a3b8;font-style:italic;text-align:center;padding:20px}
+
+/* NOTES ITEMS */
+.note-item{background:#fef9e6;border-radius:12px;padding:12px 14px;margin-bottom:10px;border-left:4px solid var(--gd)}
+.note-item .nfr{font-weight:700;color:var(--nv);font-size:.93rem;margin-bottom:3px}
+.note-item .nar{color:#64748b;font-size:.87rem;direction:rtl}
+
+/* JOB MCQ ITEMS */
+.jmcq-q{background:var(--lt);border-radius:14px;padding:14px;margin-bottom:12px}
+.jmcq-q p{font-weight:700;color:var(--nv);margin-bottom:10px;font-size:.95rem;white-space:pre-wrap;}
+.jmcq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.jmcq-opt{background:#fff;border:2px solid #e2e8f0;border-radius:10px;padding:9px 10px;cursor:pointer;font-size:.88rem;font-weight:600;font-family:'Nunito',sans-serif;transition:all .2s}
+.jmcq-opt:hover:not(.disabled){border-color:var(--or);background:#fff8f3}
+.jmcq-opt.correct{background:var(--gr);color:#fff;border-color:var(--gr)}
+.jmcq-opt.wrong{background:var(--rd);color:#fff;border-color:var(--rd)}
+.jmcq-opt.disabled{pointer-events:none}
+
+/* GUIDE */
+.guide-content{text-align:left;font-size:0.95rem;line-height:1.6;color:var(--nv);}
+.guide-content p{margin-bottom:10px;}
+.guide-content ul{margin-left:20px;margin-bottom:10px;}
+.guide-content li{margin-bottom:6px;}
+.guide-lang-btns{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.guide-lang-btn{background:var(--lt);border:2px solid #e2e8f0;padding:7px 18px;border-radius:50px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.guide-lang-btn:hover,.guide-lang-btn.active{border-color:var(--or);background:#fff8f3;color:var(--or);}
+
+.hidden{display:none!important}
+@media(max-width:768px){.french-text{font-size:1.25rem}.logo-circle{width:48px;height:48px}.game-card{min-width:140px;padding:16px}.header h1{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<div class="logo-c logo-l"><div class="logo-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQByv39HMFMS6Rg37W5VtxwanHSfasYH-iYKQ&s" alt="School"></div></div>
+<div class="logo-c logo-r"><div class="logo-circle"><img src="https://alboslanews.com/UploadedFiles/News/202410041743469547769.jpg" alt="Ministry"></div></div>
+
+<div class="top-btns">
+ <button class="top-btn" id="homeBtn" onclick="goHome()">🏠 Home</button>
+</div>
+
+<div id="usersModal" class="modal-overlay" style="display:none;">
+ <div class="users-modal">
+  <h2>👋 Who's playing?</h2>
+  <div id="maxUsersWarning" class="max-users-warning hidden">⚠️ User limit of 5 reached. Delete a user to add a new one.</div>
+  <div class="user-btn-list" id="userBtnList"></div>
+  <button class="new-user-btn" id="newUserBtn" onclick="startNewUser()">➕ New user</button>
+ </div>
+</div>
+
+<div id="pwdModal" class="modal-overlay" style="display:none;">
+ <div class="pwd-prompt-box">
+  <h2>🔐 Password required</h2>
+  <p id="pwdModalMsg">Enter the password to access this profile.</p>
+  <input type="password" id="pwdInput" placeholder="Password...">
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+   <button class="pbtn pbtn-or" onclick="submitPassword()">✅ Confirm</button>
+   <button class="pbtn pbtn-sl" onclick="cancelPassword()">✗ Cancel</button>
+  </div>
+  <p id="pwdError" style="color:var(--rd);margin-top:10px;font-weight:700;display:none;">❌ Incorrect password!</p>
+ </div>
+</div>
+
+<div id="startModal" class="modal-overlay" style="display:none;">
+ <div class="start-modal">
+  <h2>🎮 Frenchy Land Games</h2>
+  <p>Enter your name</p>
+  <input type="text" id="playerNameInput" placeholder="Your name" maxlength="30">
+  <div class="emoji-picker">
+   <p>Gender</p>
+   <div class="gender-row">
+    <button class="gender-btn" data-gender="male" onclick="pickGender(this)">♂ Male</button>
+    <button class="gender-btn" data-gender="female" onclick="pickGender(this)">♀ Female</button>
+   </div>
+  </div>
+  <div class="emoji-picker">
+   <p>Choose your job</p>
+   <div class="emoji-row" id="jobRow">
+    <div class="emoji-choice" data-job="doctor"    onclick="pickJob(this)"><span id="ej-doctor">👨🏻‍⚕️</span><span class="elabel">Doctor</span></div>
+    <div class="emoji-choice" data-job="engineer"  onclick="pickJob(this)"><span id="ej-engineer">👷🏻</span><span class="elabel">Engineer</span></div>
+    <div class="emoji-choice" data-job="astronaut" onclick="pickJob(this)"><span id="ej-astronaut">👨🏻‍🚀</span><span class="elabel">Astronaut</span></div>
+    <div class="emoji-choice" data-job="teacher"   onclick="pickJob(this)"><span id="ej-teacher">👨🏻‍🏫</span><span class="elabel">Teacher</span></div>
+    <div class="emoji-choice" data-job="scientist" onclick="pickJob(this)"><span id="ej-scientist">👨🏻‍🔬</span><span class="elabel">Scientist</span></div>
+   </div>
+  </div>
+  <p style="font-weight:700;color:var(--nv);margin-top:10px;font-size:.9rem;">🔐 Password (optional)</p>
+  <input type="password" id="playerPwdInput" placeholder="Optional password..." maxlength="30">
+  <p class="pwd-hint">Leave blank for no password.</p>
+  <button class="start-btn" onclick="startGame()">Start the adventure 🚀</button>
+ </div>
+</div>
+
+<div id="overlayBg" class="overlay-bg hidden"></div>
+<div id="genericPopup" class="popup">
+ <h2 id="gpTitle"></h2>
+ <p id="gpMsg"></p>
+ <div class="popup-btns" id="gpBtns"></div>
+</div>
+
+<div id="toastEl" class="toast"></div>
+
+<div id="switchUserPanel" class="switch-user-panel hidden">
+ <div class="switch-user-box">
+  <h2>🔄 Switch user</h2>
+  <div class="user-btn-list" id="switchUserList"></div>
+  <div style="text-align:center;margin-top:10px;">
+   <button class="pbtn pbtn-sl" onclick="closeSwitchPanel()">✗ Cancel</button>
+  </div>
+ </div>
+</div>
+
+<div class="container" id="mainApp" style="display:none">
+ <div class="header">
+  <h1>🇫🇷 Frenchy Land Games</h1>
+  <p>Interactive French Adventure | Prepared by: Mohamed Tamer Wagdy - Mohamed Mahmoud Ragab - Youssef Mohamed Fekry<br>Beni Sweif STEM School | Supervisor: Mr. Hamada Darwish</p>
+  <div class="player-badge" id="playerBadge"></div>
+ </div>
+
+ <div class="home-widgets" id="homeWidgets">
+  <div class="fp-badge" id="fpBadge">FP: 0</div>
+  <div class="fp-dropdown" id="fpDropdown">
+   <button class="fp-menu-btn" onclick="toggleFPMenu()">⭐ FP Features ▾</button>
+   <div class="fp-dropdown-content" id="fpMenuContent">
+    <div class="fp-menu-item" onclick="openNotes()"><span id="notesMenuItem">📝 Frenchy Notes</span><span id="notesLock" style="font-size:.75rem;color:#94a3b8"></span></div>
+    <div class="fp-menu-item" onclick="openJobMCQ()"><span id="jobmcqMenuItem">🎯 Job MCQs</span><span id="jobmcqLock" style="font-size:.75rem;color:#94a3b8"></span></div>
+    <div class="fp-menu-item" onclick="openHistory()">📜 Frenchy History</div>
+   </div>
+  </div>
+  <button class="hw-btn hw-btn-guide" onclick="openGuide()">📖 Guide</button>
+  <button class="hw-btn" onclick="openHistory()">📜 History</button>
+  <button class="hw-btn" id="notesBtn" onclick="openNotes()">📝 Notes</button>
+  <button class="hw-btn" id="jobMcqBtn" onclick="openJobMCQ()">🎯 Job MCQs</button>
+  <button class="hw-btn hw-btn-switch" onclick="openSwitchPanel()">🔄 Switch user</button>
+  <button class="hw-btn hw-btn-reset" onclick="promptExit()">🚪 Exit / Reset</button>
+ </div>
+
+ <div class="game-selector" id="gameSelector">
+  <div class="game-card" id="gcVocab" onclick="trySelectGame('vocab')">
+   <h3>📚 Vocabulary Explorer</h3><p>Learn words and concepts</p><span class="game-tag">Game 1</span><br><span class="gc-lock-badge" style="background:var(--gr)">0 FP Required</span>
+  </div>
+  <div class="game-card gc-locked" id="gcGrammar" onclick="trySelectGame('grammar')">
+   <h3>⚡ Grammar Master</h3><p>Perfect your grammar</p><span class="game-tag">Game 2</span><br><span class="gc-lock-badge" id="g2lock">🔒 15 FP required</span>
+  </div>
+  <div class="game-card gc-locked" id="gcMission" onclick="trySelectGame('mission')">
+   <h3>🎯 Frenchy Mission</h3><p>Adventure mode</p><span class="game-tag">Game 3</span><br><span class="gc-lock-badge" id="g3lock">🔒 70 FP required</span>
+  </div>
+ </div>
+
+ <div class="panel-box" id="guidePanel">
+  <h3>📖 Welcome & Guide <button class="panel-close" onclick="closePanel('guidePanel')">✕</button></h3>
+  <div class="guide-lang-btns">
+   <button class="guide-lang-btn active" id="glbEn" onclick="showGuide('en')">🇬🇧 English</button>
+   <button class="guide-lang-btn" id="glbFr" onclick="showGuide('fr')">🇫🇷 Français</button>
+   <button class="guide-lang-btn" id="glbAr" onclick="showGuide('ar')">🇸🇦 عربي</button>
+  </div>
+  <div class="guide-content" id="guideContent"></div>
+ </div>
+
+ <div class="panel-box" id="historyPanel">
+  <h3>📜 Frenchy History <button class="panel-close" onclick="closeHistory()">✕</button></h3>
+  <div id="historyList"><div class="history-empty">History is empty</div></div>
+ </div>
+
+ <div class="panel-box" id="notesPanel">
+  <h3>📝 Frenchy Notes <button class="panel-close" onclick="closePanel('notesPanel')">✕</button></h3>
+  <div id="notesList"></div>
+ </div>
+
+ <div class="panel-box" id="jobmcqPanel">
+  <h3>🎯 Job MCQs <button class="panel-close" onclick="closePanel('jobmcqPanel')">✕</button></h3>
+  <div id="jobmcqList"></div>
+ </div>
+
+ <div id="gameContainer" class="game-container"></div>
+</div>
+
+<script>
+/* ============================================================
+   MULTI-USER STORAGE SYSTEM
+   Key: flg_users → array of user objects
+   Each user: { id, name, gender, job, emoji, password, history, guideShown, gameProgress }
+   gameProgress: { vocab: {level,p1Score,p2Score,levelScores,levelDone, questions, qIdx, answeredCurrent}, grammar: {...}, mission: {...} }
+============================================================ */
+var MAX_USERS = 5;
+var allUsers = [];
+var currentUserId = null;
+
+function getAllUsers(){
+    try{ return JSON.parse(localStorage.getItem('flg_users')||'[]'); }catch(e){ return []; }
+}
+function saveAllUsers(){
+    try{ localStorage.setItem('flg_users', JSON.stringify(allUsers)); }catch(e){}
+}
+function getCurrentUser(){
+    return allUsers.find(function(u){ return u.id===currentUserId; }) || null;
+}
+function calcUserFP(user){
+    if(!user||!user.history) return 0;
+    var fp=0;
+    user.history.forEach(function(r){ fp+=(r.fp||0); });
+    return fp;
+}
+
+/* ============================================================
+   BOOT LOGIC — decide what to show on page load
+============================================================ */
+window.addEventListener('load', function(){
+    allUsers = getAllUsers();
+    if(allUsers.length===0){
+        showInterfaceModal();
+    } else {
+        showUsersModal();
+    }
+});
+
+function showInterfaceModal(){
+    document.getElementById('usersModal').style.display='none';
+    document.getElementById('pwdModal').style.display='none';
+    document.getElementById('startModal').style.display='flex';
+    document.getElementById('playerNameInput').value='';
+    document.getElementById('playerPwdInput').value='';
+    document.querySelectorAll('.gender-btn, .emoji-choice').forEach(function(e){ e.classList.remove('selected'); });
+    playerGender=''; playerJob='';
+    ['doctor','engineer','astronaut','teacher','scientist'].forEach(function(j){
+        var sp=document.getElementById('ej-'+j);
+        if(sp) sp.textContent=GENDER_EMOJIS.male[j];
+    });
+}
+
+function showUsersModal(){
+    var modal=document.getElementById('usersModal');
+    modal.style.display='flex';
+    renderUserButtons();
+}
+
+function renderUserButtons(){
+    var list=document.getElementById('userBtnList');
+    list.innerHTML='';
+    var warn=document.getElementById('maxUsersWarning');
+    var newBtn=document.getElementById('newUserBtn');
+    if(allUsers.length>=MAX_USERS){
+        warn.classList.remove('hidden');
+        newBtn.disabled=true; newBtn.style.opacity='0.5'; newBtn.style.cursor='not-allowed';
+    } else {
+        warn.classList.add('hidden');
+        newBtn.disabled=false; newBtn.style.opacity=''; newBtn.style.cursor='';
+    }
+    allUsers.forEach(function(u){
+        var fp=calcUserFP(u);
+        var row=document.createElement('div');
+        row.className='user-pick-btn';
+        var lockIcon=u.password?'🔐 ':' ';
+        row.innerHTML='<span onclick="selectUser(\''+u.id+'\')" style="flex:1;text-align:left;cursor:pointer;">'+lockIcon+(u.emoji||'😊')+' '+u.name+' <span style="color:#94a3b8;font-size:.78rem;">('+fp+' FP)</span></span>'+
+            '<button class="upb-del" onclick="deleteUser(\''+u.id+'\',event)">🗑️ Delete</button>';
+        list.appendChild(row);
+    });
+}
+
+var _pendingUserId = null;
+
+function selectUser(uid){
+    var user = allUsers.find(function(u){ return u.id===uid; });
+    if(!user) return;
+    if(user.password){
+        _pendingUserId = uid;
+        document.getElementById('pwdModalMsg').textContent='Enter the password for "'+user.name+'".';
+        document.getElementById('pwdInput').value='';
+        document.getElementById('pwdError').style.display='none';
+        document.getElementById('usersModal').style.display='none';
+        document.getElementById('pwdModal').style.display='flex';
+    } else {
+        loadUser(uid);
+    }
+}
+
+function submitPassword(){
+    var entered=document.getElementById('pwdInput').value;
+    var user=allUsers.find(function(u){ return u.id===_pendingUserId; });
+    if(!user) return;
+    if(entered===user.password){
+        document.getElementById('pwdModal').style.display='none';
+        loadUser(_pendingUserId);
+    } else {
+        document.getElementById('pwdError').style.display='block';
+        setTimeout(function(){
+            document.getElementById('pwdModal').style.display='none';
+            document.getElementById('pwdError').style.display='none';
+            showToastGreen('❌ Incorrect password!');
+            setTimeout(function(){ showUsersModal(); }, 1200);
+        }, 800);
+    }
+}
+function cancelPassword(){
+    document.getElementById('pwdModal').style.display='none';
+    _pendingUserId=null;
+    showUsersModal();
+}
+
+function loadUser(uid){
+    currentUserId=uid;
+    var user=getCurrentUser();
+    if(!user) return;
+    playerName=user.name;
+    playerGender=user.gender;
+    playerJob=user.job;
+    frenchyPoints=calcUserFP(user);
+    historyRecords=user.history||[];
+    document.getElementById('usersModal').style.display='none';
+    document.getElementById('mainApp').style.display='block';
+    var j=getJob();
+    document.getElementById('playerBadge').innerHTML=j.emoji+' '+playerName+'&nbsp;|&nbsp;'+j.name;
+    updateHomeUI();
+    if(!user.guideShown){
+        openGuide();
+        user.guideShown=true;
+        saveAllUsers();
+    }
+}
+
+function startNewUser(){
+    if(allUsers.length>=MAX_USERS){
+        showToastGreen('⚠️ Limit reached! Delete a user first.');
+        return;
+    }
+    document.getElementById('usersModal').style.display='none';
+    showInterfaceModal();
+}
+
+function deleteUser(uid, ev){
+    if(ev) ev.stopPropagation();
+    var user=allUsers.find(function(u){ return u.id===uid; });
+    if(!user) return;
+    if(!confirm('Delete the user "'+user.name+'"?')) return;
+    allUsers=allUsers.filter(function(u){ return u.id!==uid; });
+    saveAllUsers();
+    if(uid===currentUserId){
+        currentUserId=null;
+        playerName=''; playerJob=''; playerGender=''; frenchyPoints=0; historyRecords=[];
+        document.getElementById('mainApp').style.display='none';
+        if(allUsers.length>0) showUsersModal();
+        else showInterfaceModal();
+    } else {
+        renderUserButtons();
+    }
+}
+
+/* ============================================================
+   PLAYER STATE
+============================================================ */
+var playerName = "";
+var playerJob  = "";
+var playerGender = "";
+var frenchyPoints = 0;
+var historyRecords = [];
+
+var GENDER_EMOJIS={
+ male:   {doctor:"👨🏻‍⚕️",engineer:"👷🏻",astronaut:"👨🏻‍🚀",teacher:"👨🏻‍🏫",scientist:"👨🏻‍🔬"},
+ female: {doctor:"👩🏻‍⚕️",engineer:"👷🏻‍♀️",astronaut:"👩🏻‍🚀",teacher:"👩🏻‍🏫",scientist:"👩🏻‍🔬"},
+};
+var JOBS_MALE = {
+    doctor:    {emoji:"👨🏻‍⚕️", workplace:"🏥", home:"🏠", name:"Doctor"},
+    engineer:  {emoji:"👷🏻",    workplace:"🏗️", home:"🏠", name:"Engineer"},
+    astronaut: {emoji:"👨🏻‍🚀",  workplace:"🌙", home:"🌍", name:"Astronaut"},
+    teacher:   {emoji:"👨🏻‍🏫",  workplace:"🏫", home:"🏠", name:"Teacher"},
+    scientist: {emoji:"👨🏻‍🔬",  workplace:"🔬", home:"🏠", name:"Scientist"},
+};
+var JOBS_FEMALE = {
+    doctor:    {emoji:"👩🏻‍⚕️", workplace:"🏥", home:"🏠", name:"Doctor"},
+    engineer:  {emoji:"👷🏻‍♀️", workplace:"🏗️", home:"🏠", name:"Engineer"},
+    astronaut: {emoji:"👩🏻‍🚀",  workplace:"🌙", home:"🌍", name:"Astronaut"},
+    teacher:   {emoji:"👩🏻‍🏫",  workplace:"🏫", home:"🏠", name:"Teacher"},
+    scientist: {emoji:"👩🏻‍🔬",  workplace:"🔬", home:"🏠", name:"Scientist"},
+};
+function getJob(){ return (playerGender==='female'?JOBS_FEMALE:JOBS_MALE)[playerJob]||JOBS_MALE.doctor; }
+
+function pickGender(el){
+    document.querySelectorAll('.gender-btn').forEach(function(e){e.classList.remove('selected');});
+    el.classList.add('selected');
+    playerGender=el.dataset.gender;
+    ['doctor','engineer','astronaut','teacher','scientist'].forEach(function(j){
+        var sp=document.getElementById('ej-'+j);
+        if(sp) sp.textContent=GENDER_EMOJIS[playerGender][j];
+    });
+}
+function pickJob(el){
+    document.querySelectorAll('.emoji-choice').forEach(function(e){e.classList.remove('selected');});
+    el.classList.add('selected');
+    playerJob=el.dataset.job;
+}
+
+/* ============================================================
+   START GAME (new user interface)
+============================================================ */
+function startGame(){
+    var inp=document.getElementById('playerNameInput');
+    if(!inp.value.trim()){alert("Please enter your name");return;}
+    if(!playerGender){alert("Please choose your gender");return;}
+    if(!playerJob){alert("Please choose your job");return;}
+
+    var name=inp.value.trim();
+    var pwd=document.getElementById('playerPwdInput').value.trim();
+    var j=getJob();
+
+    var uid='u_'+Date.now()+'_'+Math.floor(Math.random()*9999);
+    var newUser={
+        id: uid,
+        name: name,
+        gender: playerGender,
+        job: playerJob,
+        emoji: j.emoji,
+        password: pwd||'',
+        history: [],
+        guideShown: false,
+        gameProgress: {}
+    };
+    allUsers.push(newUser);
+    saveAllUsers();
+    currentUserId=uid;
+    playerName=name;
+    frenchyPoints=0;
+    historyRecords=[];
+
+    document.getElementById('startModal').style.display='none';
+    document.getElementById('mainApp').style.display='block';
+    document.getElementById('playerBadge').innerHTML=j.emoji+' '+playerName+'&nbsp;|&nbsp;'+j.name;
+    updateHomeUI();
+    openGuide();
+    var user=getCurrentUser();
+    if(user){ user.guideShown=true; saveAllUsers(); }
+}
+
+/* ============================================================
+   SAVE USER DATA
+============================================================ */
+function saveCurrentUserData(){
+    var user=getCurrentUser();
+    if(!user) return;
+    user.history=historyRecords;
+    user.name=playerName;
+    user.gender=playerGender;
+    user.job=playerJob;
+    user.emoji=getJob().emoji;
+    saveAllUsers();
+}
+
+/* ============================================================
+   EXIT & RESET LOGIC
+============================================================ */
+function promptExit(){
+    showPopup(
+        '🚪 Exit application',
+        'Do you want to save your progress or reset?',
+        [{label:'💾 Save & Stay',cls:'pbtn-gr',fn:function(){ processSave(); }},
+         {label:'🗑️ Reset',cls:'pbtn-rd',fn:function(){ promptReset(); }}]
+    );
+}
+
+function processSave(){
+    saveCurrentUserData();
+    showToastGreen('✅ Data saved! You can close the tab.');
+}
+
+function promptReset(){
+    hidePopup();
+    showPopup(
+        '⚠️ Reset',
+        'What do you want to delete?',
+        [{label:'🧑 Delete MY user only',cls:'pbtn-rd',fn:function(){ resetMyUser(); }},
+         {label:'💣 Delete ALL users',cls:'pbtn-rd',fn:function(){ resetAllUsers(); }},
+         {label:'Cancel',cls:'pbtn-sl',fn:function(){}}]
+    );
+}
+
+function resetMyUser(){
+    allUsers=allUsers.filter(function(u){ return u.id!==currentUserId; });
+    saveAllUsers();
+    currentUserId=null; playerName=''; playerJob=''; playerGender=''; frenchyPoints=0; historyRecords=[];
+    document.getElementById('mainApp').style.display='none';
+    if(allUsers.length>0) showUsersModal();
+    else showInterfaceModal();
+}
+
+function resetAllUsers(){
+    allUsers=[];
+    saveAllUsers();
+    localStorage.removeItem('flg_users');
+    currentUserId=null; playerName=''; playerJob=''; playerGender=''; frenchyPoints=0; historyRecords=[];
+    document.getElementById('mainApp').style.display='none';
+    showInterfaceModal();
+}
+
+window.addEventListener('beforeunload', function(e){
+    var msg="Did you click 'Save' before leaving?";
+    e.returnValue=msg; return msg;
+});
+
+/* ============================================================
+   SWITCH USER
+============================================================ */
+function openSwitchPanel(){
+    var panel=document.getElementById('switchUserPanel');
+    var list=document.getElementById('switchUserList');
+    list.innerHTML='';
+    allUsers.forEach(function(u){
+        var fp=calcUserFP(u);
+        var btn=document.createElement('div');
+        btn.className='user-pick-btn';
+        btn.style.cursor='pointer';
+        var lockIcon=u.password?'🔐 ':'';
+        btn.innerHTML='<span style="flex:1;text-align:left;">'+lockIcon+(u.emoji||'😊')+' '+u.name+' <span style="color:#94a3b8;font-size:.78rem;">('+fp+' FP)</span></span>';
+        btn.onclick=function(){ closeSwitchPanel(); switchToUser(u.id); };
+        list.appendChild(btn);
+    });
+    panel.classList.remove('hidden');
+}
+function closeSwitchPanel(){
+    document.getElementById('switchUserPanel').classList.add('hidden');
+}
+function switchToUser(uid){
+    if(uid===currentUserId){ return; }
+    var user=allUsers.find(function(u){ return u.id===uid; });
+    if(!user) return;
+    if(user.password){
+        _pendingUserId=uid;
+        document.getElementById('pwdModalMsg').textContent='Enter the password for "'+user.name+'".';
+        document.getElementById('pwdInput').value='';
+        document.getElementById('pwdError').style.display='none';
+        document.getElementById('mainApp').style.display='none';
+        document.getElementById('pwdModal').style.display='flex';
+    } else {
+        document.getElementById('mainApp').style.display='none';
+        loadUser(uid);
+    }
+}
+
+/* ============================================================
+   TIMER
+============================================================ */
+var G = {};
+var gameTimer = null;
+var gameTimeLeft = 600;
+
+function formatTime(seconds){
+    var m=Math.floor(seconds/60), s=seconds%60;
+    return (m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+}
+function startTimer(){
+    clearInterval(gameTimer); updateTimerUI();
+    gameTimer=setInterval(function(){
+        gameTimeLeft--; updateTimerUI();
+        if(gameTimeLeft<=0){ clearInterval(gameTimer); triggerTimeUp(); }
+    },1000);
+}
+function stopTimer(){ clearInterval(gameTimer); }
+function updateTimerUI(){ var td=document.getElementById('timerDisplay'); if(td) td.textContent=formatTime(gameTimeLeft); }
+function triggerTimeUp(){
+    document.querySelectorAll('.option,.listen-btn').forEach(function(e){ e.classList.add('disabled'); });
+    showPopup('⏳ Time\'s up!','Your 10 minutes are over! Do you want to save the history?',
+        [{label:'✅ Save',cls:'pbtn-gr',fn:function(){ doSaveScore(true,false); backToMenu(); }},
+         {label:'✗ Do not save',cls:'pbtn-sl',fn:function(){ backToMenu(); }}]);
+}
+
+/* ============================================================
+   UNITS
+============================================================ */
+var UNITS={
+    1:{name:"Sports",icon:"⚽"},2:{name:"Sports",icon:"🏀"},
+    3:{name:"Food",icon:"🍽️"},4:{name:"Food",icon:"🍕"},
+    5:{name:"Farm",icon:"🐄"},6:{name:"Farm",icon:"🐑"},
+    7:{name:"Travel",icon:"✈️"},8:{name:"Travel",icon:"🚂"},
+};
+
+/* ============================================================
+   GAME DATA (MCQs kept exactly as is)
+============================================================ */
+var VOCAB={
+1:[
+ {text:"le football",opts:[{fr:"ballon",ar:"كرة"},{fr:"raquette",ar:"مضرب"},{fr:"piscine",ar:"حمام سباحة"},{fr:"bâton",ar:"عصا"}],correct:0,expFr:"Un ballon est indispensable pour jouer au football.",expAr:"الكرة ضرورية للعب كرة القدم."},
+ {text:"le tennis",opts:[{fr:"raquette",ar:"مضرب"},{fr:"ballon",ar:"كرة"},{fr:"casque",ar:"خوذة"},{fr:"pagaie",ar:"مجداف"}],correct:0,expFr:"Une raquette est nécessaire pour jouer au tennis.",expAr:"يلزم وجود مضرب للعب التنس."},
+ {text:"la natation",opts:[{fr:"vélo",ar:"دراجة"},{fr:"patins",ar:"أحذية تزلج"},{fr:"maillot de bain",ar:"ملابس سباحة"},{fr:"bâton",ar:"عصا"}],correct:2,expFr:"Un maillot de bain est essentiel pour la natation.",expAr:"ملابس السباحة ضرورية للسباحة."},
+ {text:"le cyclisme",opts:[{fr:"selle",ar:"سرج"},{fr:"filet",ar:"شبكة"},{fr:"gants de boxe",ar:"قفازات ملاكمة"},{fr:"ski",ar:"تزلج"}],correct:0,expFr:"La selle est la partie sur laquelle on s'assoit sur un vélo.",expAr:"السرج هو الجزء الذي تجلس عليه على الدراجة."},
+ {text:"le ski",opts:[{fr:"canne à pêche",ar:"صنارة صيد"},{fr:"chaussures de ski",ar:"حذاء تزلج"},{fr:"batte",ar:"مضرب بيسبول"},{fr:"short",ar:"شورت"}],correct:1,expFr:"Les chaussures de ski maintiennent les pieds fixés.",expAr:"تثبت حذاء التزلج قدميك جيداً."},
+],
+2:[
+ {text:"la boxe",opts:[{fr:"gants",ar:"قفازات"},{fr:"raquette",ar:"مضرب"},{fr:"filet",ar:"شبكة"},{fr:"balle",ar:"كرة صغيرة"}],correct:0,expFr:"Les gants protègent les mains pendant la boxe.",expAr:"تحمي القفازات اليدين أثناء الملاكمة."},
+ {text:"le rugby",opts:[{fr:"un ballon ovale",ar:"كرة بيضاوية"},{fr:"raquette",ar:"مضرب"},{fr:"palet",ar:"قرص هوكي"},{fr:"filet de bain",ar:"شبكة السباحة"}],correct:0,expFr:"Un ballon ovale est utilisé dans le rugby.",expAr:"تُستخدم كرة بيضاوية في الرجبي."},
+ {text:"le basket-ball",opts:[{fr:"panier",ar:"سلة"},{fr:"but",ar:"مرمى"},{fr:"chronomètre",ar:"ميقاتي"},{fr:"short de bain",ar:"شورت سباحة"}],correct:0,expFr:"On marque en lançant la balle dans le panier.",expAr:"تسجل النقاط برمي الكرة في السلة."},
+ {text:"le volleyball",opts:[{fr:"casque de ski",ar:"خوذة تزلج"},{fr:"filet",ar:"شبكة"},{fr:"bâton de golf",ar:"عصا الغولف"},{fr:"brassard",ar:"شارة"}],correct:1,expFr:"Le filet sépare les deux équipes au volleyball.",expAr:"تفصل الشبكة بين الفريقين في الكرة الطائرة."},
+ {text:"athlétisme",opts:[{fr:"chronomètre",ar:"ميقاتي"},{fr:"raquette",ar:"مضرب"},{fr:"but",ar:"مرمى"},{fr:"casque",ar:"خوذة"}],correct:0,expFr:"Le chronomètre mesure le temps des courses en athlétisme.",expAr:"يقيس الميقاتي وقت السباقات في ألعاب القوى."},
+],
+3:[
+ {text:"le pain",opts:[{fr:"boulangerie",ar:"مخبز"},{fr:"boucherie",ar:"جزارة"},{fr:"pharmacie",ar:"صيدلية"},{fr:"librairie",ar:"مكتبة"}],correct:0,expFr:"On achète le pain à la boulangerie.",expAr:"نشتري الخبز من المخبز."},
+ {text:"le fromage",opts:[{fr:"lait",ar:"حليب"},{fr:"farine",ar:"دقيق"},{fr:"citron",ar:"ليمون"},{fr:"sel",ar:"ملح"}],correct:0,expFr:"Le fromage est fabriqué à partir du lait.",expAr:"يُصنع الجبن من الحليب."},
+ {text:"la viande",opts:[{fr:"four",ar:"فرن"},{fr:"couteau",ar:"سكين"},{fr:"cuillère",ar:"ملعقة"},{fr:"assiette",ar:"طبق"}],correct:1,expFr:"On utilise un couteau pour couper la viande.",expAr:"نستخدم السكين لتقطيع اللحم."},
+ {text:"la soupe",opts:[{fr:"bol",ar:"وعاء"},{fr:"fourchette",ar:"شوكة"},{fr:"frigo",ar:"ثلاجة"},{fr:"couteau",ar:"سكين"}],correct:0,expFr:"On mange la soupe dans un bol.",expAr:"نأكل الشوربة في وعاء."},
+ {text:"le gâteau",opts:[{fr:"bougie",ar:"شمعة"},{fr:"sel",ar:"ملح"},{fr:"couteau de cuisine",ar:"سكين مطبخ"},{fr:"nappe",ar:"مفرش"}],correct:0,expFr:"On met des bougies sur le gâteau d'anniversaire.",expAr:"نضع الشموع على كعكة عيد الميلاد."},
+],
+4:[
+ {text:"le restaurant",opts:[{fr:"serveur",ar:"نادل"},{fr:"pilote",ar:"طيار"},{fr:"pompier",ar:"رجل إطفاء"},{fr:"librairie",ar:"بائع كتب"}],correct:0,expFr:"Le serveur apporte les plats au restaurant.",expAr:"يحضر النادل الأطباق في المطعم."},
+ {text:"le marché",opts:[{fr:"légumes",ar:"خضروات"},{fr:"médicaments",ar:"أدوية"},{fr:"voitures",ar:"سيارات"},{fr:"avions",ar:"طائرات"}],correct:0,expFr:"On achète des légumes frais au marché.",expAr:"نشتري الخضروات الطازجة من السوق."},
+ {text:"la recette",opts:[{fr:"ingrédients",ar:"مكونات"},{fr:"billet",ar:"تذكرة"},{fr:"casque",ar:"خوذة"},{fr:"carte",ar:"خريطة"}],correct:0,expFr:"Les ingrédients sont listés dans la recette.",expAr:"تُذكر المكونات في الوصفة."},
+ {text:"le chef cuisinier",opts:[{fr:"tablier",ar:"مئزر"},{fr:"casque",ar:"خوذة"},{fr:"valise",ar:"حقيبة سفر"},{fr:"trousse",ar:"حقيبة أدوات"}],correct:0,expFr:"Le chef cuisinier porte un tablier blanc.",expAr:"يرتدي الطاهي مئزراً أبيض."},
+ {text:"le dessert",opts:[{fr:"glace",ar:"آيس كريم"},{fr:"sel",ar:"ملح"},{fr:"poivre",ar:"فلفل"},{fr:"moutarde",ar:"خردل"}],correct:0,expFr:"La glace est un dessert très populaire.",expAr:"الآيس كريم حلوى شعبية جداً."},
+],
+5:[
+ {text:"la vache",opts:[{fr:"lait",ar:"حليب"},{fr:"miel",ar:"عسل"},{fr:"plume",ar:"ريشة"},{fr:"laine",ar:"صوف"}],correct:0,expFr:"La vache produit du lait.",expAr:"تنتج البقرة الحليب."},
+ {text:"la poule",opts:[{fr:"oeuf",ar:"بيضة"},{fr:"lait",ar:"حليب"},{fr:"fromage",ar:"جبن"},{fr:"viande de porc",ar:"لحم خنزير"}],correct:0,expFr:"La poule pond des oeufs.",expAr:"تضع الدجاجة البيض."},
+ {text:"le mouton",opts:[{fr:"laine",ar:"صوف"},{fr:"lait",ar:"حليب"},{fr:"oeuf",ar:"بيضة"},{fr:"fourrure",ar:"فراء"}],correct:0,expFr:"Le mouton nous donne de la laine pour les vêtements.",expAr:"يعطينا الخروف الصوف للملابس."},
+ {text:"le coq",opts:[{fr:"chant matinal",ar:"صياح الصباح"},{fr:"laine",ar:"صوف"},{fr:"lait",ar:"حليب"},{fr:"corne",ar:"قرن"}],correct:0,expFr:"Le coq chante le matin pour réveiller la ferme.",expAr:"يصيح الديك صباحاً لإيقاظ المزرعة."},
+ {text:"la ferme",opts:[{fr:"grange",ar:"حظيرة"},{fr:"gratte-ciel",ar:"ناطحة سحاب"},{fr:"sous-marin",ar:"غواصة"},{fr:"usine",ar:"مصنع"}],correct:0,expFr:"La grange est le bâtiment principal d'une ferme.",expAr:"الحظيرة هي المبنى الرئيسي في المزرعة."},
+],
+6:[
+ {text:"le cheval",opts:[{fr:"écurie",ar:"إسطبل"},{fr:"bergerie",ar:"حظيرة أغنام"},{fr:"poulailler",ar:"مربط دواجن"},{fr:"étable",ar:"إسطبل بقر"}],correct:0,expFr:"Le cheval vit dans une écurie.",expAr:"يعيش الحصان في الإسطبل."},
+ {text:"le tracteur",opts:[{fr:"champ",ar:"حقل"},{fr:"mer",ar:"بحر"},{fr:"ciel",ar:"سماء"},{fr:"rue",ar:"شارع"}],correct:0,expFr:"Le tracteur travaille dans le champ.",expAr:"يعمل الجرار في الحقل."},
+ {text:"le cochon",opts:[{fr:"porcherie",ar:"حظيرة خنازير"},{fr:"écurie",ar:"إسطبل"},{fr:"ruche",ar:"خلية نحل"},{fr:"étang",ar:"بركة"}],correct:0,expFr:"Le cochon vit dans une porcherie.",expAr:"يعيش الخنزير في حظيرة خنازير."},
+ {text:"abeille",opts:[{fr:"miel",ar:"عسل"},{fr:"oeuf",ar:"بيضة"},{fr:"plume",ar:"ريشة"},{fr:"laine",ar:"صوف"}],correct:0,expFr:"L'abeille produit du miel.",expAr:"تنتج النحلة العسل."},
+ {text:"la chèvre",opts:[{fr:"fromage de chèvre",ar:"جبن الماعز"},{fr:"beurre",ar:"زبدة"},{fr:"farine",ar:"دقيق"},{fr:"sel",ar:"ملح"}],correct:0,expFr:"Le fromage de chèvre est fabriqué avec le lait de la chèvre.",expAr:"يُصنع جبن الماعز من حليب الماعز."},
+],
+7:[
+ {text:"le train",opts:[{fr:"gare",ar:"محطة قطار"},{fr:"aéroport",ar:"مطار"},{fr:"port",ar:"ميناء"},{fr:"garage",ar:"كراج"}],correct:0,expFr:"On prend le train à la gare.",expAr:"نركب القطار في المحطة."},
+ {text:"avion",opts:[{fr:"aéroport",ar:"مطار"},{fr:"gare",ar:"محطة قطار"},{fr:"quai",ar:"رصيف"},{fr:"autoroute",ar:"طريق سريع"}],correct:0,expFr:"L'avion décolle depuis l'aéroport.",expAr:"تقلع الطائرة من المطار."},
+ {text:"la valise",opts:[{fr:"voyage",ar:"رحلة"},{fr:"billet",ar:"تذكرة"},{fr:"passeport",ar:"جواز سفر"},{fr:"carte postale",ar:"بطاقة بريدية"}],correct:0,expFr:"On prépare une valise avant un voyage.",expAr:"نحضر حقيبة السفر قبل الرحلة."},
+ {text:"le passeport",opts:[{fr:"frontière",ar:"حدود"},{fr:"gare",ar:"محطة"},{fr:"billet",ar:"تذكرة"},{fr:"hôtel",ar:"فندق"}],correct:0,expFr:"Le passeport est nécessaire pour traverser la frontière.",expAr:"جواز السفر ضروري لعبور الحدود."},
+ {text:"hôtel",opts:[{fr:"chambre",ar:"غرفة"},{fr:"voie ferrée",ar:"سكة حديد"},{fr:"piste atterrissage",ar:"مدرج طائرات"},{fr:"autoroute",ar:"طريق سريع"}],correct:0,expFr:"On réserve une chambre dans un hôtel.",expAr:"نحجز غرفة في الفندق."},
+],
+8:[
+ {text:"billet de train",opts:[{fr:"guichet",ar:"شباك التذاكر"},{fr:"siège",ar:"مقعد"},{fr:"quai",ar:"رصيف"},{fr:"wagon",ar:"عربة قطار"}],correct:0,expFr:"On achète un billet au guichet.",expAr:"نشتري التذكرة من شباك التذاكر."},
+ {text:"carte géographique",opts:[{fr:"itinéraire",ar:"مسار الرحلة"},{fr:"bagages",ar:"أمتعة"},{fr:"billet",ar:"تذكرة"},{fr:"réservation",ar:"حجز"}],correct:0,expFr:"La carte aide à planifier l'itinéraire.",expAr:"تساعد الخريطة في تخطيط مسار الرحلة."},
+ {text:"le touriste",opts:[{fr:"appareil photo",ar:"كاميرا"},{fr:"casque",ar:"خوذة"},{fr:"tracteur",ar:"جرار"},{fr:"filet",ar:"شبكة"}],correct:0,expFr:"Le touriste prend des photos avec son appareil photo.",expAr:"يلتقط السائح الصور بكاميرته."},
+ {text:"le musée",opts:[{fr:"tableau",ar:"لوحة فنية"},{fr:"billet de train",ar:"تذكرة قطار"},{fr:"valise",ar:"حقيبة"},{fr:"gare",ar:"محطة"}],correct:0,expFr:"On admire des tableaux dans un musée.",expAr:"نتأمل اللوحات في المتحف."},
+ {text:"la plage",opts:[{fr:"parasol",ar:"مظلة شاطئ"},{fr:"manteau",ar:"معطف"},{fr:"ski",ar:"تزلج"},{fr:"gants",ar:"قفازات"}],correct:0,expFr:"On utilise un parasol pour se protéger du soleil à la plage.",expAr:"نستخدم مظلة الشاطئ للحماية من الشمس."},
+],
+};
+var GRAM={
+1:[
+ {text:"Je ___ au football.",opts:["joue","fais","joue de","fait"],correct:0,expl:"Jouer à + sport masculin → je joue AU football",audio:"Je joue au football."},
+ {text:"Nous ___ au tennis.",opts:["jouons","faisons","joue","fait"],correct:0,expl:"Jouer à + sport → nous jouons au tennis",audio:"Nous jouons au tennis."},
+ {text:"Elle ___ du ski.",opts:["joue","fait","joue à","fais"],correct:1,expl:"Faire du + sport → elle fait du ski",audio:"Elle fait du ski."},
+ {text:"Tu ___ de la natation.",opts:["joues","fais","fait","faites"],correct:1,expl:"Faire de la + activité → tu fais de la natation",audio:"Tu fais de la natation."},
+ {text:"Ils ___ au basket.",opts:["font","jouent","fais","joue"],correct:1,expl:"Jouer à + sport → ils jouent au basket",audio:"Ils jouent au basket."},
+],
+2:[
+ {text:"Je mange ___ riz.",opts:["du","de la","de l'","des"],correct:0,expl:"Partitif masculin → du riz",audio:"Je mange du riz."},
+ {text:"Il boit ___ eau.",opts:["du","de la","de l'","des"],correct:2,expl:"De l' devant voyelle → de l'eau",audio:"Il boit de l'eau."},
+ {text:"Elle mange ___ salade.",opts:["du","de la","de l'","des"],correct:1,expl:"Partitif féminin → de la salade",audio:"Elle mange de la salade."},
+ {text:"Nous mangeons ___ fruits.",opts:["du","de la","de l'","des"],correct:3,expl:"Partitif pluriel → des fruits",audio:"Nous mangeons des fruits."},
+ {text:"Tu bois ___ jus.",opts:["du","de la","de l'","des"],correct:0,expl:"Partitif masculin → du jus",audio:"Tu bois du jus."},
+],
+3:[
+ {text:"Je n'ai pas ___ pain.",opts:["du","de","de la","des"],correct:1,expl:"Après négation → de (pas de pain)",audio:"Je n'ai pas de pain."},
+ {text:"Il ne boit pas ___ café.",opts:["du","de","de la","des"],correct:1,expl:"Après négation → de (pas de café)",audio:"Il ne boit pas de café."},
+ {text:"Elle ne mange pas ___ viande.",opts:["du","de","de la","des"],correct:1,expl:"Après négation → de (pas de viande)",audio:"Elle ne mange pas de viande."},
+ {text:"Nous n'avons pas ___ argent.",opts:["du","d'","de la","des"],correct:1,expl:"Après négation + voyelle → d' (pas d'argent), car 'argent' commence par 'a'",audio:"Nous n'avons pas d'argent."},
+ {text:"Tu ne prends pas ___ dessert.",opts:["du","de","de la","des"],correct:1,expl:"Après négation → de (pas de dessert)",audio:"Tu ne prends pas de dessert."},
+],
+4:[
+ {text:"Hier, je ___ allé au stade.",opts:["ai","suis","a","est"],correct:1,expl:"Aller → être au passé composé → je suis allé",audio:"Hier, je suis allé au stade."},
+ {text:"Nous ___ mangé au restaurant.",opts:["sommes","avons","sont","ont"],correct:1,expl:"Manger → avoir → nous avons mangé",audio:"Nous avons mangé au restaurant."},
+ {text:"Elle ___ arrivée hier.",opts:["a","est","ai","avons"],correct:1,expl:"Arriver → être → elle est arrivée",audio:"Elle est arrivée hier."},
+ {text:"Ils ___ joué au foot.",opts:["sont","ont","avons","ai"],correct:1,expl:"Jouer → avoir → ils ont joué",audio:"Ils ont joué au foot."},
+ {text:"Tu ___ venu à la fête.",opts:["as","es","a","est"],correct:1,expl:"Venir → être → tu es venu",audio:"Tu es venu à la fête."},
+],
+5:[
+ {text:"Demain, je ___ voyager.",opts:["vais","va","vont","allons"],correct:0,expl:"Futur proche: je vais + infinitif",audio:"Demain, je vais voyager."},
+ {text:"Nous ___ visiter Paris.",opts:["allons","vont","va","vais"],correct:0,expl:"Futur proche: nous allons + infinitif",audio:"Nous allons visiter Paris."},
+ {text:"Elle ___ apprendre le français.",opts:["va","vais","vont","allons"],correct:0,expl:"Futur proche: elle va + infinitif",audio:"Elle va apprendre le français."},
+ {text:"Ils ___ partir en vacances.",opts:["vont","vais","va","allons"],correct:0,expl:"Futur proche: ils vont + infinitif",audio:"Ils vont partir en vacances."},
+ {text:"Tu ___ travailler demain.",opts:["vas","vais","va","vont"],correct:0,expl:"Futur proche: tu vas + infinitif",audio:"Tu vas travailler demain."},
+],
+6:[
+ {text:"J'___ bois. (du lait)",opts:["en","y","lui","leur"],correct:0,expl:"EN remplace de + chose → j'en bois",audio:"J'en bois."},
+ {text:"Il ___ va. (au marché)",opts:["en","y","lui","leur"],correct:1,expl:"Y remplace à + lieu → il y va",audio:"Il y va."},
+ {text:"Je ___ parle. (à ma mère)",opts:["en","y","lui","leur"],correct:2,expl:"LUI remplace à + personne singulier",audio:"Je lui parle."},
+ {text:"Nous ___ téléphonons. (à nos amis)",opts:["en","y","lui","leur"],correct:3,expl:"LEUR remplace à + personnes pluriel",audio:"Nous leur téléphonons."},
+ {text:"Tu ___ as besoin. (de farine)",opts:["en","y","lui","leur"],correct:0,expl:"EN remplace de + chose → tu en as besoin",audio:"Tu en as besoin."},
+],
+7:[
+ {text:"___ est ton nom?",opts:["Quel","Quelle","Comment","Qui"],correct:0,expl:"Quel + être + nom masc. → Quel est ton nom?",audio:"Quel est ton nom?"},
+ {text:"___ heure est-il?",opts:["Quel","Quelle","Comment","Quand"],correct:1,expl:"Quelle heure → féminin car heure est féminin",audio:"Quelle heure est-il?"},
+ {text:"___ tu t'appelles?",opts:["Comment","Quel","Quelle","Quand"],correct:0,expl:"Comment → demande la manière / le nom",audio:"Comment tu t'appelles?"},
+ {text:"___ es-tu arrivé?",opts:["Quand","Quel","Comment","Quelle"],correct:0,expl:"Quand → demande le moment dans le temps",audio:"Quand es-tu arrivé?"},
+ {text:"___ est-ce que tu aimes?",opts:["Qu'","Quel","Comment","Quand"],correct:0,expl:"Qu'est-ce que → demande une chose (COD)",audio:"Qu'est-ce que tu aimes?"},
+],
+8:[
+ {text:"Le livre ___ j'aime est rouge.",opts:["que","qui","dont","où"],correct:0,expl:"QUE = relatif COD → le livre que j'aime",audio:"Le livre que j'aime est rouge."},
+ {text:"L'homme ___ parle est mon père.",opts:["que","qui","dont","où"],correct:1,expl:"QUI = relatif sujet → l'homme qui parle",audio:"L'homme qui parle est mon père."},
+ {text:"La ville ___ je viens est belle.",opts:["que","qui","dont","où"],correct:2,expl:"DONT = de + nom → venir de",audio:"La ville dont je viens est belle."},
+ {text:"La maison ___ j'habite est grande.",opts:["que","qui","dont","où"],correct:3,expl:"OÙ = lieu → la maison où j'habite",audio:"La maison où j'habite est grande."},
+ {text:"Le film ___ tu parles est super.",opts:["que","qui","dont","où"],correct:2,expl:"DONT = parler DE → dont tu parles",audio:"Le film dont tu parles est super."},
+],
+};
+var MISS={
+1:[
+ {text:"Quel sport utilise un ballon rond ?",opts:["Football","Tennis","Natation","Ski"],correct:0},
+ {text:"Vrai ou Faux: On joue au tennis avec une raquette.",opts:["Vrai","Faux"],correct:0},
+ {text:"Comment dit-on 'swimming' en français?",opts:["La natation","Le ski","La boxe","Le cyclisme"],correct:0},
+ {text:"Quel sport se pratique dans une piscine?",opts:["La natation","Le football","Le tennis","Le ski"],correct:0},
+ {text:"Dans quel sport marque-t-on des buts?",opts:["Le football","La natation","Le tennis","La boxe"],correct:0},
+],
+2:[
+ {text:"Dans quel sport utilise-t-on des patins à glace?",opts:["Le patinage","La natation","Le football","La boxe"],correct:0},
+ {text:"Quel sport se joue avec un ballon ovale?",opts:["Le rugby","Le tennis","Le basket","La natation"],correct:0},
+ {text:"Vrai ou Faux: Le cyclisme utilise une bicyclette.",opts:["Vrai","Faux"],correct:0},
+ {text:"Où se pratique le ski?",opts:["À la montagne","En mer","En ville","Dans une piscine"],correct:0},
+ {text:"Quel sport se pratique dans un ring?",opts:["La boxe","La natation","Le ski","Le tennis"],correct:0},
+],
+3:[
+ {text:"Comment commander de l'eau au restaurant?",opts:["Je voudrais de l'eau","Je veux du pain","Donnez-moi du café","Apportez du vin"],correct:0},
+ {text:"Quel aliment est un produit laitier?",opts:["Le fromage","La viande","Le poisson","Le pain"],correct:0},
+ {text:"Où achète-t-on du pain en France?",opts:["À la boulangerie","Au supermarché","À la pharmacie","À la librairie"],correct:0},
+ {text:"Quelle boisson est associée à la France?",opts:["Le vin","Le café","Le thé","Le lait"],correct:0},
+ {text:"Quel repas prend-on le matin?",opts:["Le petit déjeuner","Le déjeuner","Le dîner","Le goûter"],correct:0},
+],
+4:[
+ {text:"Heure typique du déjeuner en France?",opts:["12h-14h","8h-9h","18h-20h","22h-23h"],correct:0},
+ {text:"Qu'est-ce qu'une baguette?",opts:["Un pain long","Un dessert","Un fromage","Une boisson"],correct:0},
+ {text:"Quel fromage célèbre vient de Normandie?",opts:["Le camembert","Le cheddar","La mozzarella","Le gouda"],correct:0},
+ {text:"Vrai ou Faux: La crêpe est un plat français.",opts:["Vrai","Faux"],correct:0},
+ {text:"Comment s'appelle un grand repas festif?",opts:["Un festin","Un goûter","Un grignotage","Une collation"],correct:0},
+],
+5:[
+ {text:"Quel animal donne du lait à la ferme?",opts:["La vache","Le cheval","Le mouton","Le coq"],correct:0},
+ {text:"Où vit le cheval?",opts:["L'écurie","L'étable","Le poulailler","La bergerie"],correct:0},
+ {text:"Que produit la poule?",opts:["Des oeufs","Du lait","De la laine","Du miel"],correct:0},
+ {text:"Quel outil utilise le fermier pour labourer?",opts:["Le tracteur","Le bateau","L'avion","Le bus"],correct:0},
+ {text:"Vrai ou Faux: Le mouton produit de la laine.",opts:["Vrai","Faux"],correct:0},
+],
+6:[
+ {text:"Où vit le cochon?",opts:["Dans la porcherie","Dans l'écurie","Dans le poulailler","Dans la bergerie"],correct:0},
+ {text:"Quel insecte produit du miel?",opts:["L'abeille","Le papillon","La guêpe","Le moustique"],correct:0},
+ {text:"Que mange la vache dans les champs?",opts:["De l'herbe","Du pain","Du poisson","Des fruits"],correct:0},
+ {text:"Quel animal vit dans la bergerie?",opts:["Le mouton","Le cochon","Le cheval","La poule"],correct:0},
+ {text:"Vrai ou Faux: Le fermier travaille à la campagne.",opts:["Vrai","Faux"],correct:0},
+],
+7:[
+ {text:"Quel moyen de transport prend-on à la gare?",opts:["Le train","L'avion","Le bateau","Le bus"],correct:0},
+ {text:"Que faut-il pour voyager à l'étranger?",opts:["Un passeport","Un couteau","Un ballon","Un tracteur"],correct:0},
+ {text:"Qui pilote un avion?",opts:["Le pilote","Le conducteur","Le capitaine","Le chauffeur"],correct:0},
+ {text:"Où enregistre-t-on ses bagages?",opts:["À l'aéroport","À la boulangerie","Au restaurant","À la ferme"],correct:0},
+ {text:"Comment dit-on 'ticket' en français?",opts:["Un billet","Une valise","Un passeport","Un visa"],correct:0},
+],
+8:[
+ {text:"Pour voyager vite en France, on prend souvent ___",opts:["Le TGV","Le métro","Le vélo","La trottinette"],correct:0},
+ {text:"Quelle ville est la capitale de la France?",opts:["Paris","Lyon","Marseille","Nice"],correct:0},
+ {text:"Vrai ou Faux: La Tour Eiffel se trouve à Paris.",opts:["Vrai","Faux"],correct:0},
+ {text:"Quelle est la monnaie en France?",opts:["L'euro","Le franc","Le dollar","La livre"],correct:0},
+ {text:"Paris est ___ de Lyon.",opts:["au nord","au sud","à l'est","à l'ouest"],correct:0},
+],
+};
+
+function getQ(game,level){ return game==='vocab'?VOCAB[level]:game==='grammar'?GRAM[level]:MISS[level]; }
+
+/* SHUFFLE */
+function shuffleOneQuestion(q,prevCorrectPos){
+    var opts=q.opts.slice(); var n=opts.length;
+    var available=[]; for(var i=0;i<n;i++){ if(i!==prevCorrectPos) available.push(i); }
+    var targetPos=available.length>0?available[Math.floor(Math.random()*available.length)]:0;
+    var correctOpt=opts[q.correct]; var wrongOpts=[];
+    for(var j=0;j<opts.length;j++){ if(j!==q.correct) wrongOpts.push(opts[j]); }
+    for(var k=wrongOpts.length-1;k>0;k--){ var r=Math.floor(Math.random()*(k+1)); var tmp=wrongOpts[k];wrongOpts[k]=wrongOpts[r];wrongOpts[r]=tmp; }
+    var newOpts=[]; var wi=0;
+    for(var s=0;s<n;s++){ if(s===targetPos) newOpts.push(correctOpt); else newOpts.push(wrongOpts[wi++]); }
+    var newQ={}; for(var key in q){ if(q.hasOwnProperty(key)) newQ[key]=q[key]; }
+    newQ.opts=newOpts; newQ.correct=targetPos; return newQ;
+}
+function shuffleQuestionsForGame(questions){
+    var result=[]; var prevPos=-1;
+    for(var i=0;i<questions.length;i++){ var sq=shuffleOneQuestion(questions[i],prevPos); result.push(sq); prevPos=sq.correct; }
+    return result;
+}
+function shuffleJobMCQs(mcqs){
+    var result=[]; var prevPos=-1;
+    for(var i=0;i<mcqs.length;i++){ var sq=shuffleOneQuestion(mcqs[i],prevPos); result.push(sq); prevPos=sq.correct; }
+    return result;
+}
+
+/* ============================================================
+   NOTES DATA
+============================================================ */
+var NOTES=[
+ {fr:"Jouer à + sport (le foot, le tennis) → Je joue AU football.",ar:"يُستخدم فعل jouer à مع الرياضات التي تُلعب: أنا ألعب كرة القدم."},
+ {fr:"Faire de + sport (la natation, le ski) → Elle fait DU ski.",ar:"يُستخدم faire de مع أنشطة الحركة: تمارس التزلج."},
+ {fr:"Article partitif: du (masc.), de la (fém.), de l' (voyelle), des (pluriel).",ar:"المقالة التبعيضية: du للمذكر، de la للمؤنث، de l' قبل حرف متحرك، des للجمع."},
+ {fr:"Après négation: du/de la/des → de. Ex: Je n'ai pas DE pain.",ar:"بعد النفي تصبح المقالات التبعيضية كلها 'de': ليس لدي خبز."},
+ {fr:"Passé composé avec ÊTRE: aller, venir, arriver, partir… Je suis allé(e).",ar:"يُستخدم الفعل être مع أفعال الحركة والانتقال في الماضي المركب."},
+ {fr:"Passé composé avec AVOIR: manger, jouer, boire… Nous avons mangé.",ar:"يُستخدم avoir مع معظم الأفعال الأخرى في الماضي المركب."},
+ {fr:"Futur proche: sujet + aller (conjugué) + infinitif. Ex: Je vais voyager.",ar:"المستقبل القريب: ضمير + تصريف aller + مصدر الفعل. مثال: سأسافر."},
+ {fr:"Pronoms: EN (de + chose), Y (à + lieu), LUI (à + personne sg.), LEUR (à + personnes pl.).",ar:"الضمائر: EN يحل محل de + شيء، Y يحل محل à + مكان، LUI لشخص مفرد، LEUR لجمع."},
+ {fr:"Pronoms relatifs: QUI (sujet), QUE (COD), DONT (de+), OÙ (lieu).",ar:"الضمائر الموصولة: qui للفاعل، que للمفعول، dont مع de، où للمكان."},
+ {fr:"La boulangerie vend du pain et des croissants.",ar:"المخبز يبيع الخبز والكرواسون."},
+ {fr:"La vache → lait, le mouton → laine, la poule → oeufs, l'abeille → miel.",ar:"البقرة تعطي الحليب، الخروف الصوف، الدجاجة البيض، النحلة العسل."},
+ {fr:"Le train part de la gare, l'avion décolle de l'aéroport.",ar:"القطار ينطلق من المحطة، والطائرة تقلع من المطار."},
+];
+
+/* ============================================================
+   JOB MCQ DATA
+============================================================ */
+var JOB_MCQS={
+ doctor:[
+  {q:"Quel instrument le médecin utilise-t-il pour écouter le cœur?\nWhich instrument does the doctor use to listen to the heart?",opts:["Stéthoscope / Stethoscope","Thermomètre / Thermometer","Seringue / Syringe","Scalpel / Scalpel"],correct:0},
+  {q:"Comment dit-on 'hospital' en français?\nHow do you say 'hospital' in French?",opts:["Hôpital / Hospital","École / School","Pharmacie / Pharmacy","Cabinet / Clinic"],correct:0},
+  {q:"Le médecin ___ ses patients tous les jours.\nThe doctor ___ his patients every day.",opts:["soigne / treats","mange / eats","joue / plays","dort / sleeps"],correct:0},
+  {q:"Comment dit-on 'medicine' en français?\nHow do you say 'medicine' in French?",opts:["Médicament / Medicine","Pomme / Apple","Chaussure / Shoe","Voiture / Car"],correct:0},
+  {q:"Qu'est-ce qu'une seringue?\nWhat is a syringe?",opts:["Seringue / Syringe","Bouteille / Bottle","Livre / Book","Stylo / Pen"],correct:0},
+  {q:"Qui aide le médecin à l'hôpital?\nWho helps the doctor in the hospital?",opts:["Infirmier / Nurse","Boulanger / Baker","Pilote / Pilot","Pompier / Firefighter"],correct:0},
+  {q:"Comment dit-on 'prescription' en français?\nHow do you say 'prescription' in French?",opts:["Ordonnance / Prescription","Billet / Ticket","Menu / Menu","Facture / Bill"],correct:0},
+  {q:"Comment dit-on 'surgery' en français?\nHow do you say 'surgery' in French?",opts:["Chirurgie / Surgery","Peinture / Painting","Course / Race","Lecture / Reading"],correct:0},
+  {q:"Comment dit-on 'blood' en français?\nHow do you say 'blood' in French?",opts:["Sang / Blood","Eau / Water","Lait / Milk","Café / Coffee"],correct:0},
+  {q:"Quel véhicule transporte les malades?\nWhich vehicle transports the sick?",opts:["Ambulance / Ambulance","Tracteur / Tractor","Avion / Airplane","Bateau / Boat"],correct:0},
+ ],
+ engineer:[
+  {q:"Quel outil un ingénieur utilise-t-il pour mesurer?\nWhich tool does an engineer use to measure?",opts:["Règle / Ruler","Fourchette / Fork","Parapluie / Umbrella","Livre / Book"],correct:0},
+  {q:"Comment dit-on 'construction' en français?\nHow do you say 'construction' in French?",opts:["Construction / Construction","Destruction / Destruction","Réparation / Repair","Installation / Installation"],correct:0},
+  {q:"L'ingénieur travaille sur des ___.\nThe engineer works on ___.",opts:["plans / blueprints","recettes / recipes","poèmes / poems","chansons / songs"],correct:0},
+  {q:"Comment dit-on 'helmet' en français?\nHow do you say 'helmet' in French?",opts:["Casque / Helmet","Chapeau / Hat","Gants / Gloves","Lunettes / Glasses"],correct:0},
+  {q:"Comment dit-on 'bridge' en français?\nHow do you say 'bridge' in French?",opts:["Pont / Bridge","Mur / Wall","Fenêtre / Window","Porte / Door"],correct:0},
+  {q:"Que signifie 'usine'?\nWhat does 'usine' mean?",opts:["Factory / Factory","House / House","Garden / Garden","Park / Park"],correct:0},
+  {q:"Les ingénieurs utilisent des ___.\nEngineers use ___.",opts:["outils / tools","fleurs / flowers","jouets / toys","vêtements / clothes"],correct:0},
+  {q:"Comment dit-on 'cement' en français?\nHow do you say 'cement' in French?",opts:["Ciment / Cement","Bois / Wood","Plastique / Plastic","Papier / Paper"],correct:0},
+  {q:"Comment dit-on 'steel' en français?\nHow do you say 'steel' in French?",opts:["Acier / Steel","Coton / Cotton","Verre / Glass","Sable / Sand"],correct:0},
+  {q:"Comment dit-on 'to measure' en français?\nHow do you say 'to measure' in French?",opts:["Mesurer / To measure","Manger / To eat","Dormir / To sleep","Parler / To speak"],correct:0},
+ ],
+ astronaut:[
+  {q:"Comment dit-on 'rocket' en français?\nHow do you say 'rocket' in French?",opts:["Fusée / Rocket","Avion / Airplane","Bateau / Boat","Voiture / Car"],correct:0},
+  {q:"Où vit un astronaute en mission?\nWhere does an astronaut live on a mission?",opts:["Station spatiale / Space station","Hôpital / Hospital","École / School","Ferme / Farm"],correct:0},
+  {q:"La Lune est ___ de la Terre.\nThe Moon is ___ from Earth.",opts:["loin / far","proche / near","sous / under","dans / inside"],correct:0},
+  {q:"Comment dit-on 'stars' en français?\nHow do you say 'stars' in French?",opts:["Étoiles / Stars","Nuages / Clouds","Arbres / Trees","Oiseaux / Birds"],correct:0},
+  {q:"Que porte un astronaute?\nWhat does an astronaut wear?",opts:["Combinaison spatiale / Spacesuit","Maillot de bain / Swimsuit","Costume / Suit","Pyjama / Pajamas"],correct:0},
+  {q:"Comment dit-on 'Earth' en français?\nHow do you say 'Earth' in French?",opts:["Terre / Earth","Soleil / Sun","Mars / Mars","Ciel / Sky"],correct:0},
+  {q:"Comment dit-on 'orbit' en français?\nHow do you say 'orbit' in French?",opts:["Orbite / Orbit","Ligne / Line","Chemin / Path","Route / Road"],correct:0},
+  {q:"Il n'y a pas de ___ dans l'espace.\nThere is no ___ in space.",opts:["gravité / gravity","lumière / light","couleur / color","froid / cold"],correct:0},
+  {q:"Comment dit-on 'planet' en français?\nHow do you say 'planet' in French?",opts:["Planète / Planet","Comète / Comet","Étoile / Star","Lune / Moon"],correct:0},
+  {q:"Un astronaute regarde dans un ___.\nAn astronaut looks through a ___.",opts:["télescope / telescope","miroir / mirror","livre / book","téléphone / phone"],correct:0},
+ ],
+ teacher:[
+  {q:"Qu'est-ce qu'un enseignant utilise pour écrire au tableau?\nWhat does a teacher use to write on the board?",opts:["Craie / Chalk","Fourchette / Fork","Clé / Key","Ballon / Ball"],correct:0},
+  {q:"Comment dit-on 'classroom' en français?\nHow do you say 'classroom' in French?",opts:["Salle de classe / Classroom","Cuisine / Kitchen","Chambre / Bedroom","Bureau / Office"],correct:0},
+  {q:"L'enseignant explique ___ aux élèves.\nThe teacher explains ___ to the students.",opts:["les leçons / the lessons","les films / the movies","les recettes / the recipes","les voyages / the trips"],correct:0},
+  {q:"Comment dit-on 'book' en français?\nHow do you say 'book' in French?",opts:["Livre / Book","Cahier / Notebook","Stylo / Pen","Gomme / Eraser"],correct:0},
+  {q:"Comment dit-on 'homework' en français?\nHow do you say 'homework' in French?",opts:["Devoirs / Homework","Jeux / Games","Cadeaux / Gifts","Repas / Meals"],correct:0},
+  {q:"Comment dit-on 'exam' en français?\nHow do you say 'exam' in French?",opts:["Examen / Exam","Fête / Party","Vacances / Vacation","Sport / Sport"],correct:0},
+  {q:"L'enseignant s'assoit à son ___.\nThe teacher sits at his/her ___.",opts:["bureau / desk","lit / bed","vélo / bike","canapé / sofa"],correct:0},
+  {q:"Que fait l'enseignant?\nWhat does the teacher do?",opts:["Il enseigne / He teaches","Il cuisine / He cooks","Il chante / He sings","Il conduit / He drives"],correct:0},
+  {q:"Comment dit-on 'pen' en français?\nHow do you say 'pen' in French?",opts:["Stylo / Pen","Crayon / Pencil","Règle / Ruler","Sac / Bag"],correct:0},
+  {q:"Comment dit-on 'students' en français?\nHow do you say 'students' in French?",opts:["Élèves / Students","Professeurs / Teachers","Parents / Parents","Animaux / Animals"],correct:0},
+ ],
+ scientist:[
+  {q:"Qu'est-ce qu'un scientifique utilise pour observer?\nWhat does a scientist use to observe?",opts:["Microscope / Microscope","Raquette / Racket","Fourchette / Fork","Ballon / Ball"],correct:0},
+  {q:"Comment dit-on 'laboratory' en français?\nHow do you say 'laboratory' in French?",opts:["Laboratoire / Laboratory","Boulangerie / Bakery","Bibliothèque / Library","Hôpital / Hospital"],correct:0},
+  {q:"Le scientifique fait des ___.\nThe scientist does ___.",opts:["expériences / experiments","voyages / trips","gâteaux / cakes","matchs / games"],correct:0},
+  {q:"Comment dit-on 'chemistry' en français?\nHow do you say 'chemistry' in French?",opts:["Chimie / Chemistry","Physique / Physics","Histoire / History","Musique / Music"],correct:0},
+  {q:"Comment dit-on 'research' en français?\nHow do you say 'research' in French?",opts:["Recherche / Research","Lecture / Reading","Cuisine / Cooking","Danse / Dance"],correct:0},
+  {q:"Le scientifique trouve une nouvelle ___.\nThe scientist finds a new ___.",opts:["découverte / discovery","chaussure / shoe","voiture / car","maison / house"],correct:0},
+  {q:"Comment dit-on 'biology' en français?\nHow do you say 'biology' in French?",opts:["Biologie / Biology","Mathématiques / Math","Géographie / Geography","Art / Art"],correct:0},
+  {q:"Il utilise des tubes à ___.\nHe uses test ___.",opts:["essai / test tubes","dentifrice / toothpaste","lumière / light tubes","musique / music tubes"],correct:0},
+  {q:"Comment dit-on 'data' en français?\nHow do you say 'data' in French?",opts:["Données / Data","Lettres / Letters","Mots / Words","Images / Pictures"],correct:0},
+  {q:"Une explication scientifique s'appelle une ___.\nA scientific explanation is called a ___.",opts:["théorie / theory","blague / joke","chanson / song","rumeur / rumor"],correct:0},
+ ],
+};
+
+/* ============================================================
+   AUDIO & CONFETTI
+============================================================ */
+function speakFr(txt){var u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=0.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
+function beep(ok){try{var ac=new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?880:280;g.gain.value=0.15;o.start();setTimeout(function(){o.stop();setTimeout(function(){ac.close();},100);},ok?180:350);}catch(e){}}
+function confetti(){var cv=document.createElement('canvas');Object.assign(cv.style,{position:'fixed',top:'0',left:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'5000'});document.body.appendChild(cv);cv.width=window.innerWidth;cv.height=window.innerHeight;var ctx=cv.getContext('2d');var pts=[];for(var i=0;i<150;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*4+2,c:'hsl('+Math.floor(Math.random()*360)+',80%,60%)',s:Math.random()*8+3});var f=0;(function anim(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.y>cv.height)p.y=0;if(p.x>cv.width)p.x=0;if(p.x<0)p.x=cv.width;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});if(++f<200)requestAnimationFrame(anim);else cv.remove();})();}
+
+/* ============================================================
+   POPUP SYSTEM
+============================================================ */
+function showPopup(title,msg,buttons){
+    document.getElementById('gpTitle').textContent=title;
+    document.getElementById('gpMsg').textContent=msg;
+    var btns=document.getElementById('gpBtns');btns.innerHTML='';
+    buttons.forEach(function(b){var el=document.createElement('button');el.className='pbtn '+b.cls;el.textContent=b.label;el.onclick=function(){hidePopup();b.fn();};btns.appendChild(el);});
+    document.getElementById('overlayBg').classList.remove('hidden');
+    document.getElementById('genericPopup').classList.add('show');
+}
+function hidePopup(){document.getElementById('genericPopup').classList.remove('show');document.getElementById('overlayBg').classList.add('hidden');}
+function showToast(msg,cb){var el=document.getElementById('toastEl');el.className='toast';el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show');setTimeout(function(){if(cb)cb();},300);},2000);}
+function showToastGreen(msg,cb){var el=document.getElementById('toastEl');el.className='toast toast-gr';el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show');setTimeout(function(){if(cb)cb();},300);},2000);}
+
+/* ============================================================
+   FP MENU
+============================================================ */
+function toggleFPMenu(){ document.getElementById('fpMenuContent').classList.toggle('open'); }
+document.addEventListener('click',function(e){
+    var dd=document.getElementById('fpDropdown');
+    if(dd&&!dd.contains(e.target)) document.getElementById('fpMenuContent').classList.remove('open');
+});
+
+/* ============================================================
+   PANELS: HISTORY, NOTES, JOB MCQ, GUIDE
+============================================================ */
+function closeAllPanels(){
+    ['historyPanel','notesPanel','jobmcqPanel','guidePanel'].forEach(function(id){document.getElementById(id).style.display='none';});
+}
+function closePanel(id){document.getElementById(id).style.display='none';}
+
+var _currentGuideLang='en';
+var GUIDE_CONTENT={
+fr:'<p><strong>👋 Bienvenue dans Frenchy Land Games !</strong></p>'+
+   '<p>Voici votre guide pour jouer et tout débloquer :</p>'+
+   '<ul>'+
+   '<li><strong>⏱️ Minuteur :</strong> Vous avez <strong>10 minutes</strong> pour terminer les 40 questions d\'un jeu. Si le temps s\'épuise, l\'essai se termine !</li>'+
+   '<li><strong>🎯 Objectif :</strong> Répondez aux questions pour aider votre personnage à voyager. <strong>Phase 1 :</strong> Maison → Lieu de travail (Niveaux 1–4). <strong>Phase 2 :</strong> Lieu de travail → Maison (Niveaux 5–8).</li>'+
+   '<li><strong>📊 Réussite :</strong> Vous devez obtenir au moins <strong>3/5</strong> à chaque niveau pour avancer. Vous devez atteindre <strong>16/20</strong> au total pour compléter une Phase.</li>'+
+   '<li><strong>⭐ FP (Points Frenchy) :</strong> Gagnez 1 FP pour chaque bonne réponse ! Vos FP débloquent de nouveaux jeux et fonctionnalités.</li>'+
+   '<li><strong>🔓 Déblocages :</strong><ul>'+
+   '<li><strong>Jeu 1 :</strong> 0 FP (Commencez ici !)</li>'+
+   '<li><strong>Jeu 2 :</strong> 15 FP requis</li>'+
+   '<li><strong>Jeu 3 :</strong> 70 FP requis</li>'+
+   '<li><strong>📝 Notes Frenchy :</strong> 20 FP requis</li>'+
+   '<li><strong>🎯 QCM Métier :</strong> 30 FP requis</li>'+
+   '</ul></li>'+
+   '<li><strong>💾 Sauvegarde :</strong> Cliquez sur <strong>"🚪 Quitter / Réinitialiser"</strong> puis <strong>"Sauvegarder"</strong> avant de fermer. Votre nom, emoji et FPs seront mémorisés. La prochaine fois, vous arriverez directement à l\'accueil !</li>'+
+   '<li><strong>🔄 Changer d\'utilisateur :</strong> Cliquez sur <strong>"🔄 Changer d\'utilisateur"</strong> pour basculer vers un autre profil sauvegardé. Chaque profil a ses propres FPs, historique et progression.</li>'+
+   '<li><strong>👥 Plusieurs utilisateurs :</strong> Jusqu\'à <strong>5 utilisateurs</strong> peuvent être sauvegardés. Si la limite est atteinte, supprimez un utilisateur pour en ajouter un nouveau.</li>'+
+   '<li><strong>🔐 Mot de passe :</strong> Vous pouvez protéger votre profil avec un mot de passe lors de la création. Les autres utilisateurs ne pourront pas ouvrir votre profil sans le mot de passe. N\'importe qui peut supprimer un profil depuis la liste des utilisateurs.</li>'+
+   '<li><strong>▶️ Continuer un jeu :</strong> Si vous avez joué à un jeu et sauvegardé, la prochaine fois que vous cliquez dessus, on vous demandera si vous voulez <strong>recommencer</strong> ou <strong>continuer là où vous vous êtes arrêté</strong>. L\'emoji reprendra sa position sur la barre de progression.</li>'+
+   '<li><strong>📜 Historique :</strong> Si vous continuez un essai, votre historique sera mis à jour avec le message : <em>"Vérifiez l\'historique : votre essai est mis à jour."</em></li>'+
+   '</ul>'+
+   '<p style="text-align:center;margin-top:20px;"><button class="pbtn pbtn-or" onclick="closePanel(\'guidePanel\')">C\'est parti ! 🚀</button></p>',
+
+en:'<p><strong>👋 Welcome to Frenchy Land Games!</strong></p>'+
+   '<p>Here is your guide on how to play and unlock everything:</p>'+
+   '<ul>'+
+   '<li><strong>⏱️ Timer:</strong> You have <strong>10 minutes</strong> to complete all 40 questions in a game. If time runs out, the trial ends!</li>'+
+   '<li><strong>🎯 Goal:</strong> Answer questions to help your character travel. <strong>Phase 1:</strong> Home → Workplace (Levels 1–4). <strong>Phase 2:</strong> Workplace → Home (Levels 5–8).</li>'+
+   '<li><strong>📊 Passing:</strong> You MUST score at least <strong>3/5</strong> in each level to move to the next. You MUST reach <strong>16/20</strong> total correct to complete a Phase.</li>'+
+   '<li><strong>⭐ FP (Frenchy Points):</strong> Earn 1 FP for every correct answer! Your total FP unlocks new games and features.</li>'+
+   '<li><strong>🔓 Unlocks:</strong><ul>'+
+   '<li><strong>Game 1:</strong> 0 FP (Start here!)</li>'+
+   '<li><strong>Game 2:</strong> Requires 15 FP</li>'+
+   '<li><strong>Game 3:</strong> Requires 70 FP</li>'+
+   '<li><strong>📝 Frenchy Notes:</strong> Requires 20 FP</li>'+
+   '<li><strong>🎯 Job MCQs:</strong> Requires 30 FP</li>'+
+   '</ul></li>'+
+   '<li><strong>💾 Save & Exit:</strong> Click <strong>"🚪 Exit / Reset"</strong> then <strong>"Save"</strong> before closing. Your name, emoji and FPs will be remembered. Next time, you go straight to the home page!</li>'+
+   '<li><strong>🔄 Switch User:</strong> Click <strong>"🔄 Switch user"</strong> to switch to another saved profile. Each profile has its own FPs, history, and game progress.</li>'+
+   '<li><strong>👥 Multiple Users:</strong> Up to <strong>5 users</strong> can be saved. If the limit is reached, delete a user to add a new one.</li>'+
+   '<li><strong>🔐 Password:</strong> You can protect your profile with a password when creating it. Others cannot open your profile without the password. Anyone can delete a profile from the users list.</li>'+
+   '<li><strong>▶️ Continue a Game:</strong> If you played a game and saved, next time you click it, you will be asked if you want to <strong>start over</strong> or <strong>continue where you left off</strong>. The emoji will resume its position on the progress bar.</li>'+
+   '<li><strong>📜 History:</strong> If you continue a trial, your history will be updated with the message: <em>"Check history: your trial is updated."</em></li>'+
+   '</ul>'+
+   '<p style="text-align:center;margin-top:20px;"><button class="pbtn pbtn-or" onclick="closePanel(\'guidePanel\')">Let\'s Play! 🚀</button></p>',
+
+ar:'<div dir="rtl"><p><strong>👋 مرحباً بك في Frenchy Land Games!</strong></p>'+
+   '<p>إليك دليلك للعب وفتح كل شيء:</p>'+
+   '<ul>'+
+   '<li><strong>⏱️ المؤقت:</strong> لديك <strong>10 دقائق</strong> لإتمام 40 سؤالاً في اللعبة. إذا انتهى الوقت، ينتهي المحاولة!</li>'+
+   '<li><strong>🎯 الهدف:</strong> أجب على الأسئلة لمساعدة شخصيتك على التنقل. <strong>المرحلة 1:</strong> المنزل ← مكان العمل (المستويات 1–4). <strong>المرحلة 2:</strong> مكان العمل ← المنزل (المستويات 5–8).</li>'+
+   '<li><strong>📊 النجاح:</strong> يجب الحصول على <strong>3/5</strong> على الأقل في كل مستوى للمضي قدماً. يجب الوصول إلى <strong>16/20</strong> لإتمام المرحلة.</li>'+
+   '<li><strong>⭐ FP (نقاط فرنشي):</strong> اكسب نقطة لكل إجابة صحيحة! تفتح نقاطك ألعاباً وميزات جديدة.</li>'+
+   '<li><strong>🔓 فتح المحتوى:</strong><ul>'+
+   '<li><strong>اللعبة 1:</strong> 0 نقطة (ابدأ هنا!)</li>'+
+   '<li><strong>اللعبة 2:</strong> 15 نقطة</li>'+
+   '<li><strong>اللعبة 3:</strong> 70 نقطة</li>'+
+   '<li><strong>📝 الملاحظات:</strong> 20 نقطة</li>'+
+   '<li><strong>🎯 أسئلة المهنة:</strong> 30 نقطة</li>'+
+   '</ul></li>'+
+   '<li><strong>💾 الحفظ والخروج:</strong> اضغط على <strong>"🚪 خروج / إعادة تعيين"</strong> ثم <strong>"حفظ"</strong> قبل الإغلاق. سيتم تذكر اسمك وإيموجيك ونقاطك. في المرة القادمة ستدخل مباشرة للصفحة الرئيسية!</li>'+
+   '<li><strong>🔄 تبديل المستخدم:</strong> اضغط على <strong>"🔄 تبديل المستخدم"</strong> للانتقال إلى ملف شخصي آخر محفوظ. لكل ملف شخصي نقاطه وتاريخه وتقدمه الخاص.</li>'+
+   '<li><strong>👥 متعدد المستخدمين:</strong> يمكن حفظ حتى <strong>5 مستخدمين</strong>. إذا وصلت للحد الأقصى، احذف مستخدماً لإضافة جديد.</li>'+
+   '<li><strong>🔐 كلمة المرور:</strong> يمكنك حماية ملفك الشخصي بكلمة مرور عند إنشائه. لن يتمكن الآخرون من فتح ملفك بدون كلمة المرور. يمكن لأي شخص حذف ملف من قائمة المستخدمين.</li>'+
+   '<li><strong>▶️ مواصلة اللعبة:</strong> إذا لعبت لعبة وحفظت، في المرة القادمة ستُسأل إذا كنت تريد <strong>البدء من جديد</strong> أو <strong>الاستمرار من حيث توقفت</strong>. سيعود الإيموجي لمكانه على شريط التقدم.</li>'+
+   '<li><strong>📜 التاريخ:</strong> إذا واصلت محاولة، سيتم تحديث تاريخك مع الرسالة: <em>"تحقق من التاريخ: تم تحديث محاولتك."</em></li>'+
+   '</ul>'+
+   '<p style="text-align:center;margin-top:20px;"><button class="pbtn pbtn-or" onclick="closePanel(\'guidePanel\')">هيا نلعب! 🚀</button></p></div>'
+};
+
+function showGuide(lang){
+    _currentGuideLang=lang;
+    document.querySelectorAll('.guide-lang-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById('glb'+lang.charAt(0).toUpperCase()+lang.slice(1)).classList.add('active');
+    document.getElementById('guideContent').innerHTML=GUIDE_CONTENT[lang]||GUIDE_CONTENT.en;
+}
+function openGuide(){
+    closeAllPanels();
+    document.getElementById('guidePanel').style.display='block';
+    document.getElementById('fpMenuContent').classList.remove('open');
+    showGuide(_currentGuideLang);
+}
+
+function openHistory(){
+    closeAllPanels();
+    renderHistory();
+    document.getElementById('historyPanel').style.display='block';
+    document.getElementById('fpMenuContent').classList.remove('open');
+}
+function closeHistory(){ document.getElementById('historyPanel').style.display='none'; }
+function renderHistory(){
+    var list=document.getElementById('historyList');
+    if(!historyRecords||historyRecords.length===0){ list.innerHTML='<div class="history-empty">History is empty</div>'; return; }
+    list.innerHTML='';
+    historyRecords.forEach(function(r,i){
+        var div=document.createElement('div'); div.className='history-item';
+        div.innerHTML='<strong>#'+(i+1)+'</strong> '+r.text;
+        list.appendChild(div);
+    });
+}
+function openNotes(){
+    if(frenchyPoints<20){ showToast('20 FP required to unlock Frenchy Notes!',null); document.getElementById('fpMenuContent').classList.remove('open'); return; }
+    closeAllPanels();
+    var list=document.getElementById('notesList'); list.innerHTML='';
+    NOTES.forEach(function(n){
+        var div=document.createElement('div'); div.className='note-item';
+        div.innerHTML='<div class="nfr">📌 '+n.fr+'</div><div class="nar">🔤 '+n.ar+'</div>';
+        list.appendChild(div);
+    });
+    document.getElementById('notesPanel').style.display='block';
+    document.getElementById('fpMenuContent').classList.remove('open');
+}
+function openJobMCQ(){
+    if(frenchyPoints<30){ showToast('30 FP required to unlock Job MCQs!',null); document.getElementById('fpMenuContent').classList.remove('open'); return; }
+    if(!playerJob){ showToast('Please start the game and choose a job first.',null); return; }
+    closeAllPanels();
+    var rawMcqs=JOB_MCQS[playerJob]||[];
+    var mcqs=shuffleJobMCQs(rawMcqs);
+    var list=document.getElementById('jobmcqList'); list.innerHTML='';
+    mcqs.forEach(function(q,qi){
+        var div=document.createElement('div'); div.className='jmcq-q';
+        var opts='';
+        q.opts.forEach(function(o,oi){ opts+='<button class="jmcq-opt" data-qi="'+qi+'" data-oi="'+oi+'" onclick="checkJobMCQ(this,'+qi+','+oi+','+q.correct+')">'+o+'</button>'; });
+        div.innerHTML='<p>'+(qi+1)+'. '+q.q+'</p><div class="jmcq-opts">'+opts+'</div>';
+        list.appendChild(div);
+    });
+    document.getElementById('jobmcqPanel').style.display='block';
+    document.getElementById('fpMenuContent').classList.remove('open');
+}
+function checkJobMCQ(el,qi,oi,correct){
+    var panel=document.getElementById('jobmcqList');
+    var group=panel.querySelectorAll('[data-qi="'+qi+'"]');
+    group.forEach(function(b){ b.classList.add('disabled'); });
+    if(oi===correct) el.classList.add('correct'); else { el.classList.add('wrong'); group[correct].classList.add('correct'); }
+}
+
+/* ============================================================
+   HOME UI UPDATES
+============================================================ */
+function updateHomeUI(){
+    var fp=frenchyPoints;
+    document.getElementById('fpBadge').textContent='FP: '+fp;
+    var g2=document.getElementById('gcGrammar'), g3=document.getElementById('gcMission');
+    var l2=document.getElementById('g2lock'), l3=document.getElementById('g3lock');
+    if(fp>=15){ g2.classList.remove('gc-locked'); l2.textContent=''; } else { g2.classList.add('gc-locked'); l2.textContent='🔒 15 FP required'; }
+    if(fp>=70){ g3.classList.remove('gc-locked'); l3.textContent=''; } else { g3.classList.add('gc-locked'); l3.textContent='🔒 70 FP required'; }
+    var nb=document.getElementById('notesBtn'), jb=document.getElementById('jobMcqBtn');
+    if(fp>=20) nb.classList.remove('locked'); else nb.classList.add('locked');
+    if(fp>=30) jb.classList.remove('locked'); else jb.classList.add('locked');
+    document.getElementById('notesLock').textContent=fp>=20?'✓':'(20 FP)';
+    document.getElementById('jobmcqLock').textContent=fp>=30?'✓':'(30 FP)';
+}
+
+/* ============================================================
+   GAME SELECTION — with continue/restart logic
+============================================================ */
+function trySelectGame(game){
+    var fp=frenchyPoints;
+    if(game==='grammar'&&fp<15){ showToast('15 FP required to unlock Grammar Master!',null); return; }
+    if(game==='mission'&&fp<70){ showToast('70 FP required to unlock Frenchy Mission!',null); return; }
+
+    var user=getCurrentUser();
+    var prog = user && user.gameProgress && user.gameProgress[game];
+    if(prog && prog.savedLevel){
+        showPopup(
+            '▶️ Resume game?',
+            'You have a saved game for this game (Level '+prog.savedLevel+'). Do you want to continue or start over?',
+            [{label:'▶️ Continue level '+prog.savedLevel,cls:'pbtn-or',fn:function(){ selectGame(game, true); }},
+             {label:'🔄 Start over from the beginning',cls:'pbtn-sl',fn:function(){ selectGame(game, false); }}]
+        );
+    } else {
+        selectGame(game, false);
+    }
+}
+
+function selectGame(game, continueProgress){
+    closeAllPanels();
+    var user=getCurrentUser();
+    var prog = user && user.gameProgress && user.gameProgress[game];
+
+    if(continueProgress && prog && prog.savedLevel){
+        G = {
+            game: game,
+            level: prog.savedLevel,
+            p1Score: prog.p1Score||0,
+            p2Score: prog.p2Score||0,
+            levelScores: prog.levelScores||{},
+            levelDone: prog.levelDone||{},
+            questions: prog.questions||[], 
+            qIdx: prog.qIdx||0,
+            answeredCurrent: prog.answeredCurrent||false,
+            locked: (game!=='grammar'),
+            milestone1: (prog.p1Score||0)>=16,
+            milestone2: (prog.p2Score||0)>=16,
+            gameNum: {vocab:1,grammar:2,mission:3}[game],
+            isContinued: true,
+            continueHistoryIdx: prog.historyIdx !== undefined ? prog.historyIdx : -1,
+        };
+        gameTimeLeft = prog.timeLeft||600;
+
+        document.getElementById('gameSelector').style.display='none';
+        document.getElementById('homeWidgets').style.display='none';
+        document.getElementById('homeBtn').style.display='block';
+        startTimer();
+
+        if (G.questions && G.questions.length > 0) {
+            // Kick to the next question if the saved one was already answered
+            if (G.answeredCurrent) {
+                G.qIdx++;
+                G.answeredCurrent = false;
+                G.locked = (G.game !== 'grammar');
+            }
+            if (G.qIdx >= G.questions.length) {
+                finishLevel();
+            } else {
+                renderUI();
+            }
+        } else {
+            loadLevel();
+        }
+    } else {
+        G = {
+            game: game, level:1,
+            p1Score:0, p2Score:0,
+            levelScores:{}, levelDone:{},
+            questions:[], qIdx:0,
+            answeredCurrent: false,
+            locked:(game!=='grammar'),
+            milestone1:false, milestone2:false,
+            gameNum:{vocab:1,grammar:2,mission:3}[game],
+            isContinued: false,
+            continueHistoryIdx: -1,
+        };
+        gameTimeLeft=600;
+        document.getElementById('gameSelector').style.display='none';
+        document.getElementById('homeWidgets').style.display='none';
+        document.getElementById('homeBtn').style.display='block';
+        startTimer();
+        loadLevel();
+    }
+}
+
+function goHome(){
+    showPopup(
+        '🏠 Return to home?',
+        'Do you want to save your current game or quit without saving?',
+        [{label:'✅ Save game',cls:'pbtn-gr',fn:function(){ doSaveScore(true,false); backToMenu(); }},
+         {label:'✗ Quit without saving',cls:'pbtn-rd',fn:function(){ clearGameProgress(); backToMenu(); }}]
+    );
+}
+function backToMenu(){
+    stopTimer();
+    document.getElementById('gameContainer').style.display='none';
+    document.getElementById('gameSelector').style.display='flex';
+    document.getElementById('homeWidgets').style.display='flex';
+    document.getElementById('homeBtn').style.display='none';
+    G={};
+    updateHomeUI();
+}
+function clearGameProgress(){
+    var user=getCurrentUser();
+    if(user && G && G.game){
+        if(!user.gameProgress) user.gameProgress={};
+        delete user.gameProgress[G.game];
+        saveAllUsers();
+    }
+}
+
+/* ============================================================
+   SAVE SCORE
+============================================================ */
+function calcCurrentFP(){
+    if(!G||!G.game) return 0;
+    return (G.p1Score||0)+(G.p2Score||0);
+}
+function doSaveScore(save, isAutoSave){
+    if(save&&G&&G.game){
+        var gNum=G.gameNum||1;
+        var p1=G.p1Score||0; var p2=G.p2Score||0;
+        var lv=G.level||1; var ls=G.levelScores||{};
+        var lvScore=ls[lv]||0;
+        var currentFP=calcCurrentFP();
+        var timeSpent=600-gameTimeLeft;
+        var m=Math.floor(timeSpent/60); var s=timeSpent%60;
+        var timeStr=m+'m '+s+'s';
+
+        var user=getCurrentUser();
+        if(user){
+            if(!user.gameProgress) user.gameProgress={};
+            var histIdx = G.isContinued && G.continueHistoryIdx>=0 ? G.continueHistoryIdx : historyRecords.length;
+            user.gameProgress[G.game]={
+                savedLevel: lv,
+                p1Score: p1,
+                p2Score: p2,
+                levelScores: ls,
+                levelDone: G.levelDone||{},
+                timeLeft: gameTimeLeft,
+                historyIdx: histIdx,
+                questions: G.questions,
+                qIdx: G.qIdx,
+                answeredCurrent: G.answeredCurrent
+            };
+        }
+
+        if(G.isContinued && G.continueHistoryIdx>=0 && G.continueHistoryIdx<historyRecords.length){
+            var recStr='FP: +'+currentFP+', Level '+lv+', Score '+lvScore+'/5 - Game '+gNum+': Phase 1 ('+p1+'/20), Phase 2 ('+p2+'/20) - Time: '+timeStr+' [UPDATED]';
+            historyRecords[G.continueHistoryIdx]={fp:currentFP, text:recStr};
+            frenchyPoints=0; historyRecords.forEach(function(r){ frenchyPoints+=(r.fp||0); });
+            saveCurrentUserData();
+            showToastGreen('Check history: your trial is updated.');
+        } else {
+            var recStr='FP: +'+currentFP+', Level '+lv+', Score '+lvScore+'/5 - Game '+gNum+': Phase 1 ('+p1+'/20), Phase 2 ('+p2+'/20) - Time: '+timeStr;
+            historyRecords.push({fp:currentFP, text:recStr});
+            frenchyPoints=0; historyRecords.forEach(function(r){ frenchyPoints+=(r.fp||0); });
+            saveCurrentUserData();
+            if(!isAutoSave) showToastGreen('✅ Score saved!');
+        }
+        updateHomeUI();
+    }
+}
+
+/* ============================================================
+   LOAD LEVEL
+============================================================ */
+function loadLevel(){
+    var rawQ=getQ(G.game,G.level);
+    G.questions=shuffleQuestionsForGame(rawQ);
+    G.qIdx=0;
+    G.answeredCurrent=false;
+    G.levelScores[G.level]=G.levelScores[G.level]||0;
+    G.locked=(G.game!=='grammar');
+    renderUI();
+}
+
+/* ============================================================
+   PHASE / SCORE HELPERS
+============================================================ */
+function phaseOf(level){ return level<=4?1:2; }
+function phaseScore(){ return phaseOf(G.level)===1?G.p1Score:G.p2Score; }
+function addScore(delta){ if(phaseOf(G.level)===1) G.p1Score+=delta; else G.p2Score+=delta; }
+function barPct(){ return Math.min(100,(phaseScore()/16)*100); }
+function getGameName(){ return {vocab:"Vocabulary Explorer",grammar:"Grammar Master",mission:"Frenchy Mission"}[G.game]; }
+
+/* ============================================================
+   RENDER UI
+============================================================ */
+function renderUI(){
+    var container=document.getElementById('gameContainer');
+    container.style.display='block';
+    var q=G.questions[G.qIdx];
+    var unit=UNITS[G.level];
+    var ph=phaseOf(G.level);
+    var j=getJob();
+    var pct=barPct();
+    var ps=phaseScore();
+    var startIcon=ph===1?j.home:j.workplace;
+    var endIcon=ph===1?j.workplace:j.home;
+    var startLbl=ph===1?'Home':'Work';
+    var endLbl=ph===1?'Work':'Home';
+    var guideMsg=ph===1?'Reach 16/20 to arrive at work.':'Reach 16/20 to return home.';
+    var gNum={vocab:"Game 1",grammar:"Game 2",mission:"Frenchy Mission - Game 3"}[G.game];
+    var listenHTML=G.game!=='grammar'?'<button class="listen-btn" id="listenBtn" onclick="doListen()">🔊 Listen</button>':'';
+    var gramListenHTML=G.game==='grammar'?'<button class="listen-btn hidden" id="gramListenBtn" onclick="doGramListen()">🔊 Listen to the sentence</button>':'';
+    container.innerHTML=
+     '<div class="game-header">'+
+      '<div class="stats">'+
+       '<div class="stat">'+gNum+' · '+unit.icon+' Level '+G.level+'/8</div>'+
+       '<div class="stat timer">⏱️ Time: <span id="timerDisplay">'+formatTime(gameTimeLeft)+'</span></div>'+
+       '<div class="stat">✅ Phase: <span id="scoreDisplay">'+ps+'</span>/20</div>'+
+       '<div class="stat">🎯 Level: <span id="lvlDisplay">'+((G.levelScores[G.level])||0)+'</span>/5</div>'+
+      '</div>'+
+     '</div>'+
+     '<div class="journey-wrap">'+
+      '<div class="journey-labels"><span>'+startIcon+' '+startLbl+'</span><span>'+endIcon+' '+endLbl+'</span></div>'+
+      '<div class="journey-outer">'+
+       '<span class="journey-icon-start">'+startIcon+'</span>'+
+       '<div class="journey-fill" id="jFill" style="width:'+pct+'%">'+
+        '<span class="journey-worker" id="jWorker">'+j.emoji+'</span>'+
+       '</div>'+
+       '<span class="journey-icon-end">'+endIcon+'</span>'+
+      '</div>'+
+      '<div class="journey-sub">'+
+       '<span class="journey-pts">'+ps+'/20 · 16 required to '+(ph===1?'arrive at work':'return home')+'</span>'+
+       '<span class="journey-guide">'+guideMsg+'</span>'+
+      '</div>'+
+     '</div>'+
+     '<div class="level-map" id="levelMap"></div>'+
+     '<div class="question-area">'+
+      '<div class="q-counter">Question '+(G.qIdx+1)+'/'+G.questions.length+' · Level '+G.level+'</div>'+
+      '<div class="french-text">'+q.text+'</div>'+
+      listenHTML+
+      '<div class="options-grid" id="optGrid"></div>'+
+      '<div id="expBox" class="explanation hidden"></div>'+
+      gramListenHTML+
+      '<button class="next-btn hidden" id="nextBtn" onclick="nextQ()">Next question →</button>'+
+     '</div>';
+    renderLevelMap();
+    renderOptions();
+}
+
+function renderLevelMap(){
+    var map=document.getElementById('levelMap'); if(!map) return; map.innerHTML='';
+    for(var i=1;i<=8;i++){
+        var done=!!G.levelDone[i];
+        var unlocked=i===1||!!G.levelDone[i-1];
+        var cls='level-dot'+(i===G.level?' active':'')+(done?' completed':'')+(!unlocked?' locked':'');
+        var d=document.createElement('div'); d.className=cls; d.textContent=i;
+        map.appendChild(d);
+    }
+}
+
+function renderOptions(){
+    var q=G.questions[G.qIdx];
+    var grid=document.getElementById('optGrid'); if(!grid) return; grid.innerHTML='';
+    var isVocab=G.game==='vocab'; var isGram=G.game==='grammar';
+    q.opts.forEach(function(opt,idx){
+        var div=document.createElement('div');
+        div.className='option'+(!isGram&&G.locked?' disabled':'');
+        if(isVocab) div.innerHTML='<div>'+opt.fr+'</div><div class="opt-sub">'+opt.ar+'</div>';
+        else div.textContent=opt;
+        (function(i,el){ div.onclick=function(){ handleAnswer(i,el); }; })(idx,div);
+        grid.appendChild(div);
+    });
+}
+
+/* ============================================================
+   LISTEN
+============================================================ */
+function doListen(){
+    var q=G.questions[G.qIdx];
+    speakFr(q.audio||q.text);
+    G.locked=false;
+    var btn=document.getElementById('listenBtn');
+    if(btn){ btn.classList.add('done'); btn.innerHTML='✅ Listened! Answer now'; }
+    document.querySelectorAll('#optGrid .option').forEach(function(o){ o.classList.remove('disabled'); });
+}
+function doGramListen(){ var q=G.questions[G.qIdx]; speakFr(q.audio||q.text); }
+
+/* ============================================================
+   ANSWER
+============================================================ */
+function handleAnswer(idx,el){
+    if(G.game!=='grammar'&&G.locked){ alert("Please click LISTEN first!"); return; }
+    if(el.classList.contains('correct')||el.classList.contains('wrong')) return;
+    
+    G.answeredCurrent = true;
+    
+    var q=G.questions[G.qIdx];
+    document.querySelectorAll('#optGrid .option').forEach(function(o){ o.classList.add('disabled'); });
+    var correct=(idx===q.correct);
+    if(correct){
+        el.classList.add('correct');
+        addScore(1);
+        G.levelScores[G.level]=(G.levelScores[G.level]||0)+1;
+        beep(true);
+    } else {
+        el.classList.add('wrong');
+        document.querySelectorAll('#optGrid .option')[q.correct].classList.add('correct');
+        beep(false);
+    }
+    var sd=document.getElementById('scoreDisplay'); if(sd) sd.textContent=phaseScore();
+    var ld=document.getElementById('lvlDisplay'); if(ld) ld.textContent=G.levelScores[G.level]||0;
+    var fill=document.getElementById('jFill'); if(fill) fill.style.width=barPct()+'%';
+    if(G.game==='grammar'){ var gb=document.getElementById('gramListenBtn'); if(gb) gb.classList.remove('hidden'); }
+
+    var box=document.getElementById('expBox');
+    if(box){
+        if(G.game==='vocab'){
+            var eAu=q.expFr.replace(/'/g,"\\'");
+            box.innerHTML='<div class="fr-s">📖 '+q.expFr+'</div><div class="ar-s">🔤 '+q.expAr+'</div><button class="listen-exp-btn" onclick="speakFr(\''+eAu+'\')">🔊 Listen</button>';
+            box.classList.remove('hidden');
+        } else if(G.game==='grammar'&&q.expl){
+            box.innerHTML='<div class="fr-s">📖 '+q.expl+'</div>';
+            box.classList.remove('hidden');
+        }
+    }
+
+    var ps=phaseScore(); var ph=phaseOf(G.level);
+    if(ph===1&&ps>=16&&!G.milestone1){
+        G.milestone1=true;
+        var wpName=playerJob==='astronaut'?'🌙 the Moon':getJob().workplace+' work';
+        var remainInLevel=G.questions.length-1-G.qIdx;
+        var remainLevels=(4-G.level)*5;
+        var totalRemain=remainInLevel+remainLevels;
+        if(totalRemain>0){
+            setTimeout(function(){
+                showPopup('🎉 Goal reached!',
+                    playerName+' arrived at '+wpName+'! 16/20 accomplished.',
+                    [{label:'Quit (Save)',cls:'pbtn-sl',fn:function(){ doSaveScore(true,false); backToMenu(); }},
+                     {label:'Solve the ('+totalRemain+') remaining questions',cls:'pbtn-or',fn:function(){ document.getElementById('nextBtn').classList.remove('hidden'); }}]);
+            },400);
+            confetti(); return;
+        } else { confetti(); }
+    }
+    if(ph===2&&ps>=16&&!G.milestone2){
+        G.milestone2=true;
+        var homeName=playerJob==='astronaut'?'🌍 Earth':'🏠 home';
+        var remainInLevel2=G.questions.length-1-G.qIdx;
+        var remainLevels2=(8-G.level)*5;
+        var totalRemain2=remainInLevel2+remainLevels2;
+        if(totalRemain2>0){
+            setTimeout(function(){
+                showPopup('🏠 Goal reached!',
+                    playerName+' returned to '+homeName+'! 16/20 accomplished.',
+                    [{label:'Quit (Save)',cls:'pbtn-sl',fn:function(){ doSaveScore(true,false); backToMenu(); }},
+                     {label:'Solve the ('+totalRemain2+') remaining questions',cls:'pbtn-or',fn:function(){ document.getElementById('nextBtn').classList.remove('hidden'); }}]);
+            },400);
+            confetti(); return;
+        } else { confetti(); }
+    }
+    document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+/* ============================================================
+   NEXT QUESTION
+============================================================ */
+function nextQ(){
+    G.qIdx++;
+    G.answeredCurrent=false;
+    G.locked=(G.game!=='grammar');
+    if(G.qIdx<G.questions.length){ renderUI(); }
+    else { finishLevel(); }
+}
+
+/* ============================================================
+   FINISH LEVEL
+============================================================ */
+function finishLevel(){
+    var lvScore=G.levelScores[G.level]||0;
+    if(lvScore<3){ showLevelFail(); return; }
+    G.levelDone[G.level]=true;
+    if(G.level===4){
+        if(G.p1Score<16){ showToast('Try again: '+getGameName()+' !',function(){ backToMenu(); }); return; }
+        else { showLevelCert(function(){ G.level=5; loadLevel(); }); }
+    } else if(G.level===8){
+        if(G.p2Score<16){ showToast('Try again: '+getGameName()+' !',function(){ backToMenu(); }); return; }
+        else { finalCompletion(); }
+    } else {
+        var nextLvl=G.level+1;
+        showLevelCert(function(){ G.level=nextLvl; loadLevel(); });
+    }
+}
+
+function showLevelFail(){
+    var lvScore=G.levelScores[G.level]||0;
+    showPopup(
+        '😔 Level '+G.level+' — Not passed',
+        'Sorry, you didn\'t reach the goal. Try again!',
+        [{label:'Replay Level '+G.level,cls:'pbtn-or',fn:function(){
+            if(phaseOf(G.level)===1) G.p1Score=Math.max(0,G.p1Score-lvScore);
+            else G.p2Score=Math.max(0,G.p2Score-lvScore);
+            G.levelScores[G.level]=0;
+            loadLevel();
+         }},
+         {label:'Quit',cls:'pbtn-sl',fn:function(){ doSaveScore(true,false); backToMenu(); }}]
+    );
+}
+
+function showLevelCert(cb){
+    confetti();
+    var j=getJob(); var ph=phaseOf(G.level);
+    var ps=ph===1?G.p1Score:G.p2Score;
+    var lvScore=G.levelScores[G.level]||0;
+    var container=document.getElementById('gameContainer');
+    window._certCb=cb;
+    container.innerHTML=
+     '<div class="certificate">'+
+      '<h2>🏅 Level '+G.level+' Completed!</h2>'+
+      '<p>Congratulations!</p>'+
+      '<div class="c-player">'+j.emoji+' '+playerName+'</div>'+
+      '<div class="cert-msg">'+playerName+', you are a brilliant '+j.name+'! '+j.emoji+'</div>'+
+      '<div class="c-level">Level '+G.level+' — '+UNITS[G.level].name+'</div>'+
+      '<div class="c-score">Score: '+lvScore+'/5 &nbsp;·&nbsp; Phase total: '+ps+'/20</div>'+
+      '<button class="next-btn" onclick="window._certCb()">Next level →</button>'+
+     '</div>';
+}
+
+function finalCompletion(){
+    stopTimer();
+    confetti();
+    var j=getJob(); var total=G.p1Score+G.p2Score;
+    var currentFP=calcCurrentFP(); var gName=getGameName();
+    var container=document.getElementById('gameContainer');
+    container.innerHTML=
+     '<div class="certificate">'+
+      '<h2>🎉 BRAVO! Game Finished! 🎉</h2>'+
+      '<div class="c-player">'+j.emoji+' '+playerName+'</div>'+
+      '<div class="cert-msg">'+playerName+', you are a brilliant '+j.name+'! '+j.emoji+'</div>'+
+      '<div class="c-level">🏆 '+gName+' — The 8 Levels</div>'+
+      '<div class="c-score">Total Correct: '+total+'/40 &nbsp;·&nbsp; +'+currentFP+' FP earned!</div>'+
+      '<p style="color:#475569;margin:10px 0;">You have finished Frenchy Land Games!</p>'+
+      '<button class="next-btn" style="margin-top:14px" onclick="doSaveScore(true,false); backToMenu();">🏠 Finish & Save</button>'+
+     '</div>';
+}
+</script>
+</body>
+</html>
